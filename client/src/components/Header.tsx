@@ -13,7 +13,7 @@ export default function Header() {
     const [theme, setTheme] = useState(document.documentElement.dataset.theme ?? 'system')
 
     return (
-        <header className="sticky top-0 z-50 flex items-center justify-between gap-3 px-4 sm:px-6 h-14 border-b border-line bg-bg">
+        <header className="sticky top-0 z-50 flex items-center justify-between gap-3 px-4 sm:px-6 h-14 border-b border-line bg-[color:color-mix(in_srgb,var(--bg)_60%,transparent)] backdrop-blur-md">
             <span className="text-[14px] font-semibold whitespace-nowrap"><span className="text-accent">◆</span> Code Review</span>
             <nav className="flex items-center gap-3 sm:gap-5 text-[13px] text-muted">
                 <a className="hover:text-text" href={`${REPO}/blob/main/evaluation/README.md`} target="_blank" rel="noreferrer">Evaluation</a>

@@ -38,7 +38,7 @@ export default function App() {
 
                 {/* ── Page 1: Landing ── */}
                 {appState === 'idle' && (
-                    <div className="hero-glow self-stretch -mx-4 -mt-10 px-4 pt-16 flex justify-center">
+                    <div className="hero-glow self-stretch -mx-4 -mt-24 px-4 pt-[120px] flex justify-center">
                     <div className="w-full max-w-3xl text-center animate-fade-in-up">
                         <span className="inline-block border border-line rounded-full px-3 py-1 text-[12px] text-muted">
                             Python and JavaScript
