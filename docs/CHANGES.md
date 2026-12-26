@@ -121,7 +121,7 @@ per-class tables and every false positive are in `RESULTS.md` and `errors.md`. T
 
 ## 5. Deployment
 
-`render.yaml` is a blueprint for the Docker image. The app is live at https://code-review-v2i1.onrender.com on
+`render.yaml` is a blueprint for the Docker image. The app was first deployed at https://code-review-v2i1.onrender.com on
 Render's free tier, which sleeps when idle (first request up to a minute) and takes about 30 seconds per review.
 
 ## 6. Documentation, license and cleanup

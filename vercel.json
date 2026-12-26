@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": { "root": "client/", "framework": "vite" },
+    "backend": { "runtime": "container", "root": ".", "entrypoint": "Dockerfile" }
+  },
+  "rewrites": [
+    { "source": "/(health|review|stream)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}
