@@ -13,7 +13,7 @@ Category = Literal["security", "performance", "maintainability"]
 # What the frontend sends us when user clicks "Review"
 class ReviewRequest(BaseModel):
     code: str = Field(..., min_length=1)        # min_length=1 rejects empty submissions
-    filename: Optional[str] = None
+    filename: Optional[str] = Field(None, max_length=255)    # goes into every prompt, outside MAX_CODE_CHARS
     language: Optional[Language] = None         # if None, language_detector.py figures it out
 
 
