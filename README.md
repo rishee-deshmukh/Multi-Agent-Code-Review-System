@@ -6,8 +6,8 @@ FastAPI backend with a JSON endpoint and an SSE stream, React + TypeScript UI.
 
 The more interesting part is the evaluation, because **the multi-agent design did not beat the simpler alternatives.**
 
-**Live demo: https://code-review-v2i1.onrender.com** (free instance: the first request after idle takes up to a minute, a review takes
-about 30 seconds, and it is limited to 6 reviews/min per IP and 100/day overall).
+**Live demo: https://code-review-two-chi.vercel.app** (free plan: the page loads at once, the backend takes a few seconds to wake after
+idle, and a review takes about 10 seconds). "See an example review" replays a saved review without calling the server.
 
 ## Does the multi-agent pipeline actually work better?
 
@@ -117,9 +117,13 @@ N+1 queries, quadratic loops, ...).
 
 ## Deploying
 
-The repository ships one Docker image (API, analysers and built UI on one port; non-root; no secrets baked in) and a
-[`render.yaml`](render.yaml) blueprint: in Render, New → Blueprint → this repo, then enter `GEMINI_API_KEY`. The free instance
-has 512 MB; two simultaneous reviews fit (tested with `docker run --memory=512m`).
+The repository ships one Docker image (API, analysers and built UI on one port; non-root; no secrets baked in).
+
+The live demo runs on Vercel. [`vercel.json`](vercel.json) serves the UI as a static site and runs the Dockerfile as a container
+service: import the repo, set `GEMINI_API_KEY`, `PORT=8000` and `TRUST_PROXY_HEADERS=true`, and deploy.
+
+[`render.yaml`](render.yaml) deploys the same image to Render: New → Blueprint → this repo, then enter `GEMINI_API_KEY`. The free
+instance has 512 MB; two simultaneous reviews fit (tested with `docker run --memory=512m`).
 
 A public instance can spend your Gemini quota, so it is limited by environment variables (`0` disables each; all in
 [`.env.example`](.env.example)): 20 000 characters per submission, 6 reviews/min per IP, 100 reviews/day overall, 3 at a time.
@@ -134,8 +138,9 @@ checks the generated dataset files, builds the client, and smoke-tests the image
   JavaScript, so they produce parse errors.
 - The evaluation is small and synthetic (see above). It says little about large real-world repositories.
 - Large inputs can hit the model's output limit; truncated output is retried rather than repaired.
-- In-memory rate limits are per process: one container, not a fleet.
-- On Render the app sits behind the host's web firewall, which can reject a submission containing a known attack string
+- In-memory rate limits are per process. On a host that scales to zero or runs several instances (Vercel does both), each
+  instance counts separately and forgets on shutdown, so set a spend cap with the model provider.
+- Some hosts put a web firewall in front of the app (Render did), which can reject a submission containing a known attack string
   (for example a literal `../../etc/passwd`) with a 403 before it reaches the server. Running the app yourself is unaffected.
 - The specialist prompts still describe the performance agent as receiving only ESLint findings, although Ruff findings now
   reach it. They were left unchanged on purpose: any edit invalidates the evaluation cache.

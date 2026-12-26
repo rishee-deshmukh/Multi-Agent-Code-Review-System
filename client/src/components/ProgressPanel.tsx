@@ -230,7 +230,7 @@ export default function ProgressPanel({ request, onReset, onDone, replay }: Prop
             {(phase === 'connecting' || phase === 'streaming') && (
                 <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-2">
                     {phase === 'connecting' && (
-                        <p className="text-center text-[13px] text-accent animate-pulse">Waking the server. This can take up to a minute.</p>
+                        <p className="text-center text-[13px] text-accent animate-pulse">Waking the server. The first request after a quiet spell takes a few seconds.</p>
                     )}
                     <div className="mx-auto w-full sm:w-1/2 grid grid-cols-2 gap-2">{node('language')}{node('tools')}</div>
                     <div className="text-center text-muted">↓</div>

@@ -59,7 +59,7 @@ export default function App() {
                     <div className="w-full max-w-6xl animate-fade-in-up">
                         {isDemo && (
                             <p className="mb-4 text-center text-[13px] text-muted">
-                                Replay of a saved, real review, sped up. A live review takes 30–50 seconds. No code is sent to the server.
+                                Replay of a saved, real review, sped up. A live review takes about 10 seconds. No code is sent to the server.
                             </p>
                         )}
                         <ProgressPanel
