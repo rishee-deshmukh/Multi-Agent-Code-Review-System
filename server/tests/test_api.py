@@ -93,6 +93,12 @@ def test_empty_code_is_rejected():
     assert client.post("/review", json={"code": ""}).status_code == 422
 
 
+def test_long_filename_is_rejected_on_both_endpoints():
+    body = {"code": "x = 1", "filename": "a" * 256}
+    assert client.post("/review", json=body).status_code == 422
+    assert client.post("/stream", json=body).status_code == 422
+
+
 def test_oversized_code_gets_413_before_any_work_is_done(fake_llm, monkeypatch):
     monkeypatch.setattr(main, "guard", RequestGuard(max_code_chars=10, per_minute=0, daily_budget=0, max_concurrent=0))
     for path in ("/review", "/stream"):
