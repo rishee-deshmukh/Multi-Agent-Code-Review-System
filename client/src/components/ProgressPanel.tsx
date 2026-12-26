@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Issue, Language, ReviewRequest, StreamEvent } from '../types.ts'
-import IssueCard from './IssueCard.tsx'
-import SummaryCard from './SummaryCard.tsx'
+import Workbench from './Workbench.tsx'
 import { API_BASE, errorMessage } from '../api.ts'
 
 interface Props {
     request: ReviewRequest
     onReset: () => void
     onDone: () => void
+    replay?: StreamEvent[] // saved events to play back instead of calling the server
 }
 
 type StepStatus = 'waiting' | 'running' | 'done' | 'error'
@@ -20,19 +20,21 @@ interface Step {
 }
 
 const INITIAL_STEPS: Step[] = [
-    { id: 'language', label: 'Detecting language', status: 'waiting' },
-    { id: 'tools', label: 'Running static analysis', status: 'waiting' },
-    { id: 'security', label: 'Security agent', status: 'waiting' },
-    { id: 'performance', label: 'Performance agent', status: 'waiting' },
-    { id: 'maintainability', label: 'Maintainability agent', status: 'waiting' },
-    { id: 'synthesizer', label: 'Synthesizer merging results', status: 'waiting' },
+    { id: 'language', label: 'Language', status: 'waiting' },
+    { id: 'tools', label: 'Static analysers', status: 'waiting' },
+    { id: 'security', label: 'Security', status: 'waiting' },
+    { id: 'performance', label: 'Performance', status: 'waiting' },
+    { id: 'maintainability', label: 'Maintainability', status: 'waiting' },
+    { id: 'synthesizer', label: 'Synthesizer', status: 'waiting' },
 ]
+
+const AGENT_IDS = ['security', 'performance', 'maintainability']
 
 function updateStep(steps: Step[], id: string, patch: Partial<Step>): Step[] {
     return steps.map(s => s.id === id ? { ...s, ...patch } : s)
 }
 
-export default function ProgressPanel({ request, onReset, onDone }: Props) {
+export default function ProgressPanel({ request, onReset, onDone, replay }: Props) {
     const [steps, setSteps] = useState<Step[]>(INITIAL_STEPS)
     const [securityIssues, setSecurityIssues] = useState<Issue[]>([])
     const [perfIssues, setPerfIssues] = useState<Issue[]>([])
@@ -40,13 +42,25 @@ export default function ProgressPanel({ request, onReset, onDone }: Props) {
     const [finalIssues, setFinalIssues] = useState<Issue[]>([])
     const [summary, setSummary] = useState('')
     const [fixedCode, setFixedCode] = useState('')
-    const [language, setLanguage] = useState<Language>('python')
+    const [language, setLanguage] = useState<Language>(request.language ?? 'python')
     const [phase, setPhase] = useState<'connecting' | 'streaming' | 'done' | 'error'>('connecting')
     const [errorMsg, setErrorMsg] = useState('')
     const [warnings, setWarnings] = useState<string[]>([])
     const esRef = useRef<EventSource | null>(null)
 
     useEffect(() => {
+        if (replay) {
+            setPhase('streaming')
+            setSteps(s => updateStep(s, 'language', { status: 'running' }))
+            // Linger on each agent's findings before synthesis replaces them with the merged list.
+            let at = 0
+            const timers = replay.map(evt => {
+                at += /^(security|performance|maintainability|synthesis)_done$/.test(evt.event) ? 2500 : 800
+                return setTimeout(() => handleEvent(evt), at)
+            })
+            return () => timers.forEach(clearTimeout)
+        }
+
         // build query params — POST via SSE workaround using fetch + ReadableStream
         const ctrl = new AbortController()
 
@@ -102,6 +116,14 @@ export default function ProgressPanel({ request, onReset, onDone }: Props) {
         return () => ctrl.abort()
     }, [])   // eslint-disable-line react-hooks/exhaustive-deps
 
+    function agentDone(id: string, count: number) {
+        setSteps(s => {
+            const next = updateStep(s, id, { status: 'done', detail: `${count} finding${count !== 1 ? 's' : ''}` })
+            const allDone = next.filter(x => AGENT_IDS.includes(x.id)).every(x => x.status === 'done')
+            return allDone ? updateStep(next, 'synthesizer', { status: 'running' }) : next
+        })
+    }
+
     function handleEvent(evt: StreamEvent) {
         switch (evt.event) {
             case 'language':
@@ -126,28 +148,17 @@ export default function ProgressPanel({ request, onReset, onDone }: Props) {
 
             case 'security_done':
                 setSecurityIssues(evt.issues)
-                setSteps(s => updateStep(s, 'security', {
-                    status: 'done',
-                    detail: `${evt.issues.length} issue${evt.issues.length !== 1 ? 's' : ''} found`,
-                }))
+                agentDone('security', evt.issues.length)
                 break
 
             case 'performance_done':
                 setPerfIssues(evt.issues)
-                setSteps(s => updateStep(s, 'performance', {
-                    status: 'done',
-                    detail: `${evt.issues.length} issue${evt.issues.length !== 1 ? 's' : ''} found`,
-                }))
+                agentDone('performance', evt.issues.length)
                 break
 
             case 'maintainability_done':
                 setMaintIssues(evt.issues)
-                setSteps(s => updateStep(s, 'maintainability', {
-                    status: 'done',
-                    detail: `${evt.issues.length} issue${evt.issues.length !== 1 ? 's' : ''} found`,
-                }))
-                // all 3 done — synthesizer starts
-                setSteps(s => updateStep(s, 'synthesizer', { status: 'running' }))
+                agentDone('maintainability', evt.issues.length)
                 break
 
             case 'synthesis_done':
@@ -183,215 +194,92 @@ export default function ProgressPanel({ request, onReset, onDone }: Props) {
     // after synthesis — use final merged list
     const displayIssues = finalIssues.length > 0 ? finalIssues : streamingIssues
 
-    const criticalCount = displayIssues.filter(i => i.severity === 'critical').length
-    const highCount = displayIssues.filter(i => i.severity === 'high').length
+    const step = (id: string) => steps.find(x => x.id === id)!
+    const count = (sev: string) => displayIssues.filter(i => i.severity === sev).length
+
+    function node(id: string) {
+        const { label, status, detail } = step(id)
+        return (
+            <div key={id} className={`rounded-lg border px-3 py-2 text-center text-[13px] ${status === 'running' ? 'border-accent' : 'border-line'} ${status === 'waiting' ? 'text-muted' : ''}`}>
+                <div className="font-medium">{status === 'done' && <span className="text-ok">✓ </span>}{label}</div>
+                <div className={`text-[12px] ${status === 'running' ? 'text-accent animate-pulse' : 'text-muted'}`}>
+                    {status === 'running' ? 'running…' : detail ?? (status === 'done' ? 'done' : 'waiting')}
+                </div>
+            </div>
+        )
+    }
 
     return (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-3 text-[13px]">
+                <button onClick={onReset} className="text-muted hover:text-text">← Back</button>
+                <span role="status" className="text-muted">
+                    {phase === 'connecting' && 'Connecting to agents…'}
+                    {phase === 'streaming' && 'Analysis in progress…'}
+                    {phase === 'done' && 'Analysis complete'}
+                </span>
+            </div>
 
-            {/* ── Top bar ── */}
-            <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                    <button
-                        onClick={onReset}
-                        className="flex items-center gap-1.5 text-[13px] text-slate-400 hover:text-slate-600 transition-colors"
-                    >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <polyline points="15 18 9 12 15 6" />
-                        </svg>
-                        Back
-                    </button>
-                    <span className="text-slate-300">·</span>
-                    <span className="text-[13px] text-slate-400 font-mono">
-                        {request.filename ?? 'submitted code'}
-                    </span>
+            {phase === 'error' && (
+                <div role="alert" className="bg-flag border border-critical rounded-xl px-4 py-3 text-[13px]">
+                    <p className="font-semibold text-critical mb-1">Something went wrong</p>
+                    {errorMsg || 'Failed to connect to backend. Make sure the server is running on port 8000.'}
                 </div>
+            )}
 
-                {phase === 'done' && (
-                    <div className="flex items-center gap-2">
-                        {criticalCount > 0 && (
-                            <span className="text-[12px] font-semibold px-2.5 py-1 rounded-full bg-red-50 text-red-600 border border-red-200">
-                                {criticalCount} critical
-                            </span>
-                        )}
-                        {highCount > 0 && (
-                            <span className="text-[12px] font-semibold px-2.5 py-1 rounded-full bg-orange-50 text-orange-600 border border-orange-200">
-                                {highCount} high
-                            </span>
-                        )}
-                        <span className="text-[12px] font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-200">
-                            {displayIssues.length} total issues
+            {(phase === 'connecting' || phase === 'streaming') && (
+                <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-2">
+                    {phase === 'connecting' && (
+                        <p className="text-center text-[13px] text-accent animate-pulse">Waking the server. This can take up to a minute.</p>
+                    )}
+                    <div className="mx-auto w-full sm:w-1/2 grid grid-cols-2 gap-2">{node('language')}{node('tools')}</div>
+                    <div className="text-center text-muted">↓</div>
+                    <div className="grid sm:grid-cols-3 gap-2">{AGENT_IDS.map(node)}</div>
+                    <div className="text-center text-muted">↓</div>
+                    <div className="mx-auto w-full sm:w-1/2">{node('synthesizer')}</div>
+                </div>
+            )}
+
+            {phase === 'done' && (
+                <div className="bg-surface border border-line rounded-xl px-4 py-3 text-[13px] animate-fade-in-up">
+                    <div className="flex flex-wrap justify-between gap-2">
+                        <span><span className="text-ok">✓</span> Analysers → 3 agents → Synthesizer</span>
+                        <span className="flex gap-3 font-medium">
+                            <span className="text-critical">{count('critical')} critical</span>
+                            <span className="text-high">{count('high')} high</span>
+                            <span className="text-medium">{count('medium')} medium</span>
+                            <span className="text-low">{count('low')} low</span>
                         </span>
                     </div>
-                )}
-            </div>
-
-            {/* ── Step tracker ── */}
-            <div
-                className="rounded-2xl overflow-hidden"
-                style={{
-                    background: '#ffffff',
-                    border: '1px solid rgba(203,213,255,0.7)',
-                    boxShadow: '0 2px 12px rgba(108,99,255,0.06)',
-                }}
-            >
-                {/* Header */}
-                <div
-                    className="px-5 py-3 flex items-center gap-2"
-                    style={{
-                        background: 'linear-gradient(135deg, #f0eeff 0%, #e8eaff 50%, #eef3ff 100%)',
-                        borderBottom: '1px solid rgba(203,213,255,0.5)',
-                    }}
-                >
-                    {phase === 'connecting' && (
-                        <svg className="animate-spin text-indigo-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                            <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                        </svg>
-                    )}
-                    {phase === 'streaming' && (
-                        <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse-dot-fast" />
-                    )}
-                    {phase === 'done' && (
-                        <svg className="text-emerald-500" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                    )}
-                    {phase === 'error' && (
-                        <svg className="text-red-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" />
-                        </svg>
-                    )}
-                    <span className="text-[13px] font-semibold text-slate-700">
-                        {phase === 'connecting' && 'Connecting to agents…'}
-                        {phase === 'streaming' && 'Analysis in progress…'}
-                        {phase === 'done' && 'Analysis complete'}
-                        {phase === 'error' && 'Something went wrong'}
-                    </span>
+                    {summary && <p className="mt-2 text-muted leading-relaxed">{summary}</p>}
                 </div>
-
-                {/* Steps */}
-                <div className="px-5 py-4 flex flex-col gap-3">
-                    {phase === 'error' ? (
-                        <div className="text-[13px] text-red-500 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
-                            {errorMsg || 'Failed to connect to backend. Make sure the server is running on port 8000.'}
-                        </div>
-                    ) : (
-                        steps.map((step, i) => (
-                            <div key={step.id} className="flex items-center gap-3">
-                                {/* Step icon */}
-                                <div className="flex-shrink-0 w-5 h-5 flex items-center justify-center">
-                                    {step.status === 'waiting' && (
-                                        <span className="w-2 h-2 rounded-full bg-slate-200" />
-                                    )}
-                                    {step.status === 'running' && (
-                                        <svg className="animate-spin text-indigo-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                                            <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                                        </svg>
-                                    )}
-                                    {step.status === 'done' && (
-                                        <div className="w-5 h-5 rounded-full flex items-center justify-center"
-                                            style={{ background: 'linear-gradient(135deg, #34d399, #059669)' }}
-                                        >
-                                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                                <polyline points="20 6 9 17 4 12" />
-                                            </svg>
-                                        </div>
-                                    )}
-                                    {step.status === 'error' && (
-                                        <span className="w-5 h-5 rounded-full bg-red-100 flex items-center justify-center text-red-500 text-[10px] font-bold">✕</span>
-                                    )}
-                                </div>
-
-                                {/* Connector line */}
-                                <div className="flex-1 flex items-center gap-3">
-                                    <span
-                                        className="text-[13px] font-medium"
-                                        style={{
-                                            color: step.status === 'waiting' ? '#94a3b8'
-                                                : step.status === 'running' ? '#6c63ff'
-                                                    : step.status === 'done' ? '#1e293b'
-                                                        : '#ef4444'
-                                        }}
-                                    >
-                                        {step.label}
-                                    </span>
-                                    {step.detail && (
-                                        <span className="text-[12px] text-slate-400 font-mono">{step.detail}</span>
-                                    )}
-                                    {step.status === 'running' && (
-                                        <span className="text-[11px] text-indigo-400 animate-pulse-dot-fast">running…</span>
-                                    )}
-                                </div>
-                            </div>
-                        ))
-                    )}
-                </div>
-            </div>
+            )}
 
             {/* ── Degraded-run warnings: a tool or agent did not run, so results may be incomplete ── */}
             {warnings.length > 0 && (
-                <div role="alert" className="text-[13px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
-                    <p className="font-semibold mb-1">Results may be incomplete</p>
+                <div role="alert" className="text-[13px] bg-surface border border-medium rounded-xl px-4 py-3">
+                    <p className="font-semibold text-medium mb-1">Results may be incomplete</p>
                     <ul className="list-disc pl-5 space-y-0.5">
                         {warnings.map((w, i) => <li key={i}>{w}</li>)}
                     </ul>
                 </div>
             )}
 
-            {/* ── Live issues (stream as they arrive) ── */}
-            {displayIssues.length > 0 && (
-                <div className="flex flex-col gap-3">
-                    <div className="flex items-center justify-between">
-                        <h2 className="text-[15px] font-semibold text-slate-700">
-                            {phase === 'done' ? 'Issues' : 'Issues (live)'}
-                        </h2>
-                        <span className="text-[12px] text-slate-400">{displayIssues.length} found</span>
-                    </div>
-
-                    {/* Group by severity */}
-                    {(['critical', 'high', 'medium', 'low'] as const).map(severity => {
-                        const group = displayIssues.filter(i => i.severity === severity)
-                        if (!group.length) return null
-                        return (
-                            <div key={severity} className="flex flex-col gap-2">
-                                {group.map((issue, idx) => (
-                                    <div key={idx} className="animate-fade-in-up" style={{ animationDelay: `${idx * 40}ms` }}>
-                                        <IssueCard issue={issue} index={idx} />
-                                    </div>
-                                ))}
-                            </div>
-                        )
-                    })}
-                </div>
+            {(phase !== 'error' || displayIssues.length > 0) && (
+                <Workbench
+                    code={request.code}
+                    fixedCode={fixedCode}
+                    language={language}
+                    filename={request.filename ?? 'submitted code'}
+                    issues={displayIssues}
+                    done={phase === 'done'}
+                />
             )}
 
-            {/* ── Summary + code diff — only after done ── */}
-            {phase === 'done' && summary && (
-                <div className="animate-fade-in-up">
-                    <SummaryCard
-                        summary={summary}
-                        originalCode={request.code}
-                        fixedCode={fixedCode}
-                        language={language}
-                    />
-                </div>
-            )}
-
-            {/* ── Review another button ── */}
             {phase === 'done' && (
-                <div className="flex justify-center pb-8 animate-fade-in-up">
-                    <button
-                        onClick={onReset}
-                        className="inline-flex items-center gap-2 px-6 h-11 rounded-xl text-[14px] font-semibold text-white transition-all duration-200 hover:opacity-90 hover:-translate-y-px"
-                        style={{
-                            background: 'linear-gradient(135deg, #6c63ff 0%, #4e46e5 100%)',
-                            boxShadow: '0 2px 12px rgba(108,99,255,0.4)',
-                        }}
-                    >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <polyline points="15 18 9 12 15 6" />
-                        </svg>
-                        Review Another File
+                <div className="flex justify-center pb-8">
+                    <button onClick={onReset} className="bg-btn text-btn-fg rounded-lg px-5 py-2 text-[13px] font-medium hover:opacity-90">
+                        {replay ? 'Try your own code' : 'Review another file'}
                     </button>
                 </div>
             )}

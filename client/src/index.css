@@ -1,91 +1,66 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+    /* One definition per colour. light-dark() follows color-scheme, so "system" is simply no data-theme attribute. */
     :root {
-        --brand: #6c63ff;
-        --brand-dark: #4e46e5;
+        color-scheme: light dark;
+        --bg: light-dark(#fafafa, #09090b);
+        --surface: light-dark(#ffffff, #111113);
+        --raised: light-dark(#f4f4f5, #1a1a1e);
+        --line: light-dark(#e4e4e7, #26262b);
+        --text: light-dark(#18181b, #ededef);
+        --muted: light-dark(#63636b, #9a9aa4);
+        --accent: light-dark(#5b4fd6, #8b7dff);
+        --btn: light-dark(#18181b, #ededef);
+        --btn-fg: light-dark(#ffffff, #09090b);
+        --selected: light-dark(#f1f0ff, #1b1a2b);
+        --flag: light-dark(#fdecec, #2c1416);
+        --glow: light-dark(#e9e6ff, #1d1842);
+        --ok: light-dark(#1a7f37, #56d364);
+        --critical: light-dark(#c62828, #ff6b63);
+        --high: light-dark(#b45309, #f0883e);
+        --medium: light-dark(#7c6200, #e3b341);
+        --low: light-dark(#2563eb, #79b8ff);
+        --syn-kw: light-dark(#8250df, #c792ea);
+        --syn-fn: light-dark(#0550ae, #82aaff);
+        --syn-str: light-dark(#1a7f37, #c3e88d);
+        --syn-com: light-dark(#6e7781, #7f7f8a);
+    }
 
-        /* Mesh background — light lavender + pale blue + white */
-        --bg-mesh: radial-gradient(ellipse at 0% 0%, rgba(224, 221, 255, 0.6) 0%, transparent 60%),
-            radial-gradient(ellipse at 100% 0%, rgba(199, 210, 254, 0.5) 0%, transparent 55%),
-            radial-gradient(ellipse at 50% 100%, rgba(221, 214, 254, 0.4) 0%, transparent 60%),
-            radial-gradient(ellipse at 80% 50%, rgba(186, 230, 253, 0.3) 0%, transparent 50%),
-            linear-gradient(160deg, #f5f4ff 0%, #f0f4ff 40%, #f4f7ff 70%, #f8f5ff 100%);
+    [data-theme='light'] { color-scheme: light; }
+    [data-theme='dark'], [data-theme='amoled'] { color-scheme: dark; }
+    [data-theme='amoled'] {
+        --bg: #000000;
+        --surface: #000000;
+        --raised: #0d0d0d;
+        --line: #1f1f1f;
     }
 
     body {
-        font-family: 'DM Sans', system-ui, sans-serif;
-        @apply text-slate-900 antialiased;
-        background: var(--bg-mesh);
+        font-family: 'Inter', system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
         min-height: 100vh;
+        @apply antialiased;
     }
 
-    code,
-    pre,
-    kbd {
-        font-family: 'DM Mono', 'Fira Code', monospace;
-    }
-
-    ::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-    }
-
-    ::-webkit-scrollbar-track {
-        background: transparent;
-    }
-
-    ::-webkit-scrollbar-thumb {
-        @apply bg-slate-300 rounded-full;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-        background: var(--brand);
-    }
+    code, pre, kbd { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-ligatures: none; }
 }
 
 @layer utilities {
-    .font-mono {
-        font-family: 'DM Mono', 'Fira Code', monospace;
-    }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-ligatures: none; }
+    .hero-glow { background: radial-gradient(ellipse at 50% 0%, var(--glow), transparent 65%); }
 }
 
 @keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes pulseDot {
+.animate-fade-in-up { animation: fadeInUp 0.4s ease both; }
 
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.35;
-    }
-}
-
-.animate-fade-in-up {
-    animation: fadeInUp 0.4s ease both;
-}
-
-.animate-pulse-dot {
-    animation: pulseDot 2s ease-in-out infinite;
-}
-
-.animate-pulse-dot-fast {
-    animation: pulseDot 0.8s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in-up, .animate-spin, .animate-pulse { animation: none; }
 }
