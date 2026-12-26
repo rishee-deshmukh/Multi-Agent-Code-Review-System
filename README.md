@@ -6,7 +6,7 @@ FastAPI backend with a JSON endpoint and an SSE stream, React + TypeScript UI.
 
 The more interesting part is the evaluation, because **the multi-agent design did not beat the simpler alternatives.**
 
-**Live demo: https://code-review-two-chi.vercel.app** (free plan: the page loads at once, the backend takes a few seconds to wake after
+**Live demo: https://code-review.risheedeshmukh.com** (free plan: the page loads at once, the backend takes a few seconds to wake after
 idle, and a review takes about 10 seconds). "See an example review" replays a saved review without calling the server.
 
 ## Does the multi-agent pipeline actually work better?
