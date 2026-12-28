@@ -266,7 +266,7 @@ export default function ProgressPanel({ request, onReset, onDone, replay }: Prop
             )}
 
             {(phase !== 'error' || displayIssues.length > 0) && (
-                <Workbench
+                <Workbench example={!!replay}
                     code={request.code}
                     fixedCode={fixedCode}
                     language={language}

@@ -9,6 +9,7 @@ interface Props {
     filename: string
     issues: Issue[]
     done: boolean
+    example: boolean
 }
 
 const SEVERITIES: SeverityLevel[] = ['critical', 'high', 'medium', 'low']
@@ -26,7 +27,30 @@ function Detail({ label, text, mono }: { label: string; text: string | null; mon
     )
 }
 
-export default function Workbench({ code, fixedCode, language, filename, issues, done }: Props) {
+// Lives in the Fixed bar, so leaving the tab resets the label.
+function CopyButton({ text, disabled }: { text: string; disabled: boolean }) {
+    const [label, setLabel] = useState('Copy')
+
+    async function copy() {
+        try {
+            await navigator.clipboard.writeText(text)
+            setLabel('Copied')
+        } catch {
+            setLabel('Copy failed')
+        }
+        setTimeout(() => setLabel('Copy'), 2000)
+    }
+
+    return (
+        <button onClick={copy} aria-live="polite" disabled={disabled}
+            title={disabled ? 'Copy is off in the example review' : undefined}
+            className="shrink-0 -my-1 px-2.5 py-1 rounded-md border border-line text-text enabled:hover:bg-raised disabled:opacity-40 disabled:cursor-not-allowed">
+            {label}
+        </button>
+    )
+}
+
+export default function Workbench({ code, fixedCode, language, filename, issues, done, example }: Props) {
     const [tab, setTab] = useState<'original' | 'fixed'>('original')
     const [selected, setSelected] = useState<Issue | null>(null)
     const pane = useRef<HTMLDivElement>(null)
@@ -70,7 +94,10 @@ export default function Workbench({ code, fixedCode, language, filename, issues,
                     )}
                 </div>
                 {tab === 'fixed' && (
-                    <p className="px-4 py-2 text-[12px] text-muted border-b border-line">AI-suggested code. Review it before use.</p>
+                    <div className="flex items-center justify-between gap-2 px-4 py-2 text-[12px] text-muted border-b border-line">
+                        <p>AI-suggested code. Review it before use.</p>
+                        <CopyButton text={shown} disabled={example} />
+                    </div>
                 )}
                 <div ref={pane} className="relative max-h-[65vh] overflow-auto py-2 font-mono text-[12px] leading-6">
                     <div className="min-w-max">
