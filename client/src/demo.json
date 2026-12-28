@@ -10,53 +10,53 @@
    "warnings": []
   },
   {
-   "event": "performance_done",
+   "event": "maintainability_done",
    "issues": [
     {
-     "agent": "performance",
-     "category": "performance",
-     "issue_type": "N+1 query pattern",
-     "severity": "critical",
-     "file": "sample.py",
-     "line": 51,
-     "evidence": "for uid in user_ids: row = conn.execute(\"SELECT * FROM profiles WHERE user_id = ?\", (uid,)).fetchone()",
-     "llm_reasoning": "The function executes a database query for every single user ID in the input list. If user_ids contains N elements, this results in N round-trips to the database. This is a classic N+1 performance anti-pattern that causes significant latency and database load as the input size grows.",
-     "suggested_fix": "Use a single query with the IN clause: placeholders = ','.join(['?'] * len(user_ids)); query = f'SELECT * FROM profiles WHERE user_id IN ({placeholders})'; profiles = conn.execute(query, user_ids).fetchall()",
-     "confidence": 1.0,
-     "agent_agreement": [
-      "performance"
-     ],
-     "cross_domain_notes": null
-    },
-    {
-     "agent": "performance",
-     "category": "performance",
-     "issue_type": "O(n\u00b2) nested loop",
-     "severity": "high",
-     "file": "sample.py",
-     "line": 38,
-     "evidence": "for i in range(len(emails)): for j in range(len(emails)):",
-     "llm_reasoning": "The algorithm compares every element against every other element, resulting in O(n\u00b2) time complexity. Additionally, the 'if emails[i] not in dupes' check inside the inner loop adds an O(k) lookup (where k is the number of duplicates found), potentially making the worst-case complexity even worse. For large lists, this will cause significant CPU spikes.",
-     "suggested_fix": "Use a set to track seen items or collections.Counter to find duplicates in O(n) time: from collections import Counter; return [item for item, count in Counter(emails).items() if count > 1]",
-     "confidence": 1.0,
-     "agent_agreement": [
-      "performance"
-     ],
-     "cross_domain_notes": null
-    },
-    {
-     "agent": "performance",
-     "category": "performance",
-     "issue_type": "Unnecessary database connection overhead",
+     "agent": "maintainability",
+     "category": "maintainability",
+     "issue_type": "Inefficient algorithm",
      "severity": "medium",
      "file": "sample.py",
-     "line": 21,
-     "evidence": "conn = sqlite3.connect(\"app.db\")",
-     "llm_reasoning": "The store_password function opens a new database connection every time it is called. Establishing a connection is an expensive I/O operation. If this function is called frequently, the overhead of opening and closing connections will dominate the execution time.",
-     "suggested_fix": "Use a connection pool or pass an existing connection object to the function instead of creating a new one inside the function scope.",
+     "line": 35,
+     "evidence": "for i in range(len(emails)):\n        for j in range(len(emails)):\n            if i != j and emails[i] == emails[j] and emails[i] not in dupes:",
+     "llm_reasoning": "The function uses a nested loop to find duplicates, resulting in O(n^2) time complexity. Additionally, checking 'if emails[i] not in dupes' inside the inner loop makes it even slower. This is a maintainability issue because as the dataset grows, the function will become a performance bottleneck, and the logic is unnecessarily complex compared to using a set.",
+     "suggested_fix": "Use a set to track seen items or collections.Counter: \nreturn list({x for x in emails if emails.count(x) > 1})",
+     "confidence": 1.0,
+     "agent_agreement": [
+      "maintainability"
+     ],
+     "cross_domain_notes": null
+    },
+    {
+     "agent": "maintainability",
+     "category": "maintainability",
+     "issue_type": "N+1 query pattern",
+     "severity": "medium",
+     "file": "sample.py",
+     "line": 45,
+     "evidence": "for uid in user_ids:\n        row = conn.execute(\"SELECT * FROM profiles WHERE user_id = ?\", (uid,)).fetchone()",
+     "llm_reasoning": "The function executes a database query inside a loop. This creates an N+1 query problem, which is a common maintainability and performance anti-pattern. It makes the code harder to scale and puts unnecessary load on the database connection.",
+     "suggested_fix": "Use a single query with the IN clause: \nplaceholders = ','.join(['?'] * len(user_ids))\nquery = f\"SELECT * FROM profiles WHERE user_id IN ({placeholders})\"\nconn.execute(query, user_ids).fetchall()",
+     "confidence": 1.0,
+     "agent_agreement": [
+      "maintainability"
+     ],
+     "cross_domain_notes": null
+    },
+    {
+     "agent": "maintainability",
+     "category": "maintainability",
+     "issue_type": "High cyclomatic complexity",
+     "severity": "medium",
+     "file": "sample.py",
+     "line": 53,
+     "evidence": "def process(d, t, f):\n    r = []\n    for x in d:\n        if x:\n            if t == 1:\n                if f:\n                    if x > 10:\n                        r.append(x * 2)\n                    else:\n                        r.append(x)\n                else:\n                    r.append(0)\n            elif t == 2:\n                r.append(-x)",
+     "llm_reasoning": "The function 'process' has deep nesting (4 levels) and uses non-descriptive variable names (d, t, f, r, x). This makes the logic difficult to follow, test, and modify. A developer would need to spend significant time deciphering the intent of each branch.",
+     "suggested_fix": "Refactor into smaller, single-purpose functions or use a strategy pattern. Rename variables to reflect their purpose (e.g., data, type, flag).",
      "confidence": 0.9,
      "agent_agreement": [
-      "performance"
+      "maintainability"
      ],
      "cross_domain_notes": null
     }
@@ -68,13 +68,13 @@
     {
      "agent": "security",
      "category": "security",
-     "issue_type": "Hardcoded Credentials",
-     "severity": "critical",
+     "issue_type": "Hardcoded Secret",
+     "severity": "high",
      "file": "sample.py",
      "line": 10,
      "evidence": "DB_PASSWORD = \"admin123\"",
-     "llm_reasoning": "Hardcoding credentials in source code exposes them to anyone with access to the repository. This is a critical security risk as it facilitates unauthorized access to the database.",
-     "suggested_fix": "Use environment variables or a secure secret management service (e.g., AWS Secrets Manager, HashiCorp Vault). Example: os.environ.get('DB_PASSWORD')",
+     "llm_reasoning": "Hardcoding credentials in source code exposes them to anyone with access to the repository. This can lead to unauthorized access to the database if the code is leaked or committed to version control.",
+     "suggested_fix": "Use environment variables or a dedicated secret management service (e.g., AWS Secrets Manager, HashiCorp Vault) to retrieve the password at runtime.",
      "confidence": 1.0,
      "agent_agreement": [
       "security"
@@ -89,8 +89,8 @@
      "file": "sample.py",
      "line": 15,
      "evidence": "query = f\"SELECT * FROM users WHERE name = '{username}'\"",
-     "llm_reasoning": "The code uses f-string formatting to construct a SQL query with user-supplied input. An attacker can manipulate the 'username' parameter to execute arbitrary SQL commands, leading to data exfiltration or database destruction.",
-     "suggested_fix": "Use parameterized queries: db.execute('SELECT * FROM users WHERE name = ?', (username,))",
+     "llm_reasoning": "The code uses f-string formatting to construct a SQL query with user-supplied input. An attacker can provide a crafted username (e.g., ' OR '1'='1) to bypass authentication or extract sensitive data from the database.",
+     "suggested_fix": "Use parameterized queries provided by the sqlite3 library: db.execute(\"SELECT * FROM users WHERE name = ?\", (username,))",
      "confidence": 1.0,
      "agent_agreement": [
       "security"
@@ -101,12 +101,12 @@
      "agent": "security",
      "category": "security",
      "issue_type": "Weak Cryptographic Hash",
-     "severity": "high",
+     "severity": "medium",
      "file": "sample.py",
      "line": 21,
      "evidence": "digest = hashlib.md5(password.encode()).hexdigest()",
-     "llm_reasoning": "MD5 is cryptographically broken and susceptible to collision attacks. It is extremely fast, making it trivial to brute-force passwords. It should never be used for password storage.",
-     "suggested_fix": "Use a slow, salted password hashing algorithm like Argon2 or bcrypt. Example: bcrypt.hashpw(password.encode(), bcrypt.gensalt())",
+     "llm_reasoning": "MD5 is cryptographically broken and vulnerable to collision attacks. It is also extremely fast, making it unsuitable for password hashing as it allows for rapid brute-force attacks.",
+     "suggested_fix": "Use a strong, slow, salted password hashing algorithm like Argon2 or bcrypt.",
      "confidence": 1.0,
      "agent_agreement": [
       "security"
@@ -121,8 +121,8 @@
      "file": "sample.py",
      "line": 29,
      "evidence": "os.system(\"ping -c 1 \" + host)",
-     "llm_reasoning": "The 'host' parameter is concatenated directly into a shell command. An attacker can provide input like '; rm -rf /' to execute arbitrary commands on the host system with the privileges of the application.",
-     "suggested_fix": "Use the 'subprocess' module with shell=False and pass arguments as a list. Example: subprocess.run(['ping', '-c', '1', host])",
+     "llm_reasoning": "The 'host' parameter is concatenated directly into a shell command. An attacker can inject arbitrary shell commands by providing input like '127.0.0.1; rm -rf /'.",
+     "suggested_fix": "Use the 'subprocess' module with 'shell=False' and pass arguments as a list: subprocess.run(['ping', '-c', '1', host])",
      "confidence": 1.0,
      "agent_agreement": [
       "security"
@@ -137,8 +137,8 @@
      "file": "sample.py",
      "line": 34,
      "evidence": "return pickle.loads(blob)",
-     "llm_reasoning": "The 'pickle' module is inherently insecure when handling untrusted data. It can be exploited to execute arbitrary code during the unpickling process.",
-     "suggested_fix": "Use a safe serialization format like JSON. Example: json.loads(blob)",
+     "llm_reasoning": "The 'pickle' module is inherently insecure when used with untrusted data. It can be exploited to execute arbitrary code during the unpickling process.",
+     "suggested_fix": "Use a safe data serialization format like JSON (json.loads) instead of pickle.",
      "confidence": 1.0,
      "agent_agreement": [
       "security"
@@ -148,101 +148,53 @@
    ]
   },
   {
-   "event": "maintainability_done",
+   "event": "performance_done",
    "issues": [
     {
-     "agent": "maintainability",
-     "category": "maintainability",
-     "issue_type": "Hardcoded credentials",
+     "agent": "performance",
+     "category": "performance",
+     "issue_type": "O(n²) nested loop",
      "severity": "high",
      "file": "sample.py",
-     "line": 9,
-     "evidence": "DB_PASSWORD = \"admin123\"",
-     "llm_reasoning": "Hardcoding credentials in source code is a major maintainability and security risk. It makes rotating credentials difficult and exposes sensitive information in version control systems.",
-     "suggested_fix": "Use environment variables or a secure secret management service: os.environ.get('DB_PASSWORD')",
-     "confidence": 1.0,
-     "agent_agreement": [
-      "maintainability"
-     ],
-     "cross_domain_notes": null
-    },
-    {
-     "agent": "maintainability",
-     "category": "maintainability",
-     "issue_type": "Missing type hints",
-     "severity": "medium",
-     "file": "sample.py",
-     "line": 12,
-     "evidence": "def find_user(db, username):",
-     "llm_reasoning": "The lack of type hints makes the API contract unclear for other developers, increasing the likelihood of runtime errors and reducing IDE autocompletion effectiveness.",
-     "suggested_fix": "Add type hints: def find_user(db: sqlite3.Connection, username: str) -> list:",
-     "confidence": 0.9,
-     "agent_agreement": [
-      "maintainability"
-     ],
-     "cross_domain_notes": null
-    },
-    {
-     "agent": "maintainability",
-     "category": "maintainability",
-     "issue_type": "Poor naming conventions",
-     "severity": "medium",
-     "file": "sample.py",
-     "line": 65,
-     "evidence": "def process(d, t, f):",
-     "llm_reasoning": "The function name 'process' and parameters 'd', 't', 'f' are non-descriptive. This forces developers to read the entire implementation to understand the function's purpose, violating clean code principles.",
-     "suggested_fix": "Rename to something descriptive like 'transform_data(data: list, mode: int, apply_multiplier: bool)'.",
-     "confidence": 1.0,
-     "agent_agreement": [
-      "maintainability"
-     ],
-     "cross_domain_notes": null
-    },
-    {
-     "agent": "maintainability",
-     "category": "maintainability",
-     "issue_type": "High cyclomatic complexity",
-     "severity": "medium",
-     "file": "sample.py",
-     "line": 65,
-     "evidence": "The process function contains 4 levels of nested if-statements.",
-     "llm_reasoning": "Deeply nested conditional logic is difficult to test, debug, and maintain. It increases the cognitive load on the developer significantly.",
-     "suggested_fix": "Refactor using guard clauses or extract logic into smaller, single-responsibility helper functions.",
-     "confidence": 0.9,
-     "agent_agreement": [
-      "maintainability"
-     ],
-     "cross_domain_notes": null
-    },
-    {
-     "agent": "maintainability",
-     "category": "maintainability",
-     "issue_type": "Inefficient algorithm",
-     "severity": "medium",
-     "file": "sample.py",
-     "line": 42,
+     "line": 38,
      "evidence": "for i in range(len(emails)): for j in range(len(emails)):",
-     "llm_reasoning": "The O(n^2) complexity for finding duplicates is inefficient and unnecessary. It makes the code harder to scale and maintain as data sets grow.",
-     "suggested_fix": "Use a set to track seen items or collections.Counter: return [item for item, count in collections.Counter(emails).items() if count > 1]",
-     "confidence": 0.9,
+     "llm_reasoning": "The function uses a nested loop to compare every element against every other element, resulting in O(n²) time complexity. Additionally, the 'if emails[i] not in dupes' check inside the inner loop adds an O(k) lookup (where k is the number of duplicates found), making the overall complexity even worse. For large lists of emails, this will cause significant performance degradation.",
+     "suggested_fix": "Use a collections.Counter or a set to track occurrences in O(n) time: \nfrom collections import Counter\ndef find_duplicates(emails):\n    counts = Counter(emails)\n    return [email for email, count in counts.items() if count > 1]",
+     "confidence": 1.0,
      "agent_agreement": [
-      "maintainability"
+      "performance"
      ],
      "cross_domain_notes": null
     },
     {
-     "agent": "maintainability",
-     "category": "maintainability",
-     "issue_type": "N+1 query problem",
+     "agent": "performance",
+     "category": "performance",
+     "issue_type": "N+1 query pattern",
+     "severity": "high",
+     "file": "sample.py",
+     "line": 51,
+     "evidence": "for uid in user_ids: row = conn.execute(\"SELECT * FROM profiles WHERE user_id = ?\", (uid,)).fetchone()",
+     "llm_reasoning": "The code executes a database query for every single user ID in the provided list. This creates an N+1 performance bottleneck where the latency of the database round-trip is multiplied by the number of users. This does not scale as the number of users increases.",
+     "suggested_fix": "Use a single query with an IN clause: \nplaceholders = ','.join(['?'] * len(user_ids))\nquery = f\"SELECT * FROM profiles WHERE user_id IN ({placeholders})\"\nprofiles = conn.execute(query, user_ids).fetchall()",
+     "confidence": 1.0,
+     "agent_agreement": [
+      "performance"
+     ],
+     "cross_domain_notes": null
+    },
+    {
+     "agent": "performance",
+     "category": "performance",
+     "issue_type": "Resource leak (unclosed database connection)",
      "severity": "medium",
      "file": "sample.py",
-     "line": 55,
-     "evidence": "for uid in user_ids: conn.execute(\"SELECT * FROM profiles WHERE user_id = ?\", (uid,))",
-     "llm_reasoning": "Executing a database query inside a loop is a performance anti-pattern that creates unnecessary overhead and makes the code harder to optimize.",
-     "suggested_fix": "Use a single query with an IN clause: SELECT * FROM profiles WHERE user_id IN (...)",
+     "line": 48,
+     "evidence": "conn = sqlite3.connect(\"app.db\")",
+     "llm_reasoning": "The function 'load_profiles' opens a new database connection but never closes it. In a long-running application or a high-concurrency environment, this will lead to connection pool exhaustion or file descriptor leaks, eventually causing the application to crash or fail to open new connections.",
+     "suggested_fix": "Use a context manager to ensure the connection is closed: \nwith sqlite3.connect(\"app.db\") as conn:\n    # perform queries",
      "confidence": 0.9,
      "agent_agreement": [
-      "maintainability"
+      "performance"
      ],
      "cross_domain_notes": null
     }
@@ -254,47 +206,13 @@
     {
      "agent": "synthesizer",
      "category": "security",
-     "issue_type": "Hardcoded Credentials",
-     "severity": "critical",
-     "file": "sample.py",
-     "line": 10,
-     "evidence": "DB_PASSWORD = \"admin123\"",
-     "llm_reasoning": "Hardcoding credentials in source code exposes them to anyone with access to the repository. This is a critical security risk as it facilitates unauthorized access to the database.",
-     "suggested_fix": "Use environment variables or a secure secret management service (e.g., AWS Secrets Manager, HashiCorp Vault). Example: os.environ.get('DB_PASSWORD')",
-     "confidence": 0.67,
-     "agent_agreement": [
-      "security",
-      "maintainability"
-     ],
-     "cross_domain_notes": "Security risk of credential exposure combined with maintainability issue of configuration management."
-    },
-    {
-     "agent": "synthesizer",
-     "category": "performance",
-     "issue_type": "N+1 Query Pattern",
-     "severity": "critical",
-     "file": "sample.py",
-     "line": 51,
-     "evidence": "for uid in user_ids: row = conn.execute(\"SELECT * FROM profiles WHERE user_id = ?\", (uid,)).fetchone()",
-     "llm_reasoning": "The function executes a database query for every single user ID in the input list. If user_ids contains N elements, this results in N round-trips to the database. This is a classic N+1 performance anti-pattern that causes significant latency and database load as the input size grows.",
-     "suggested_fix": "Use a single query with the IN clause: placeholders = ','.join(['?'] * len(user_ids)); query = f'SELECT * FROM profiles WHERE user_id IN ({placeholders})'; profiles = conn.execute(query, user_ids).fetchall()",
-     "confidence": 0.67,
-     "agent_agreement": [
-      "performance",
-      "maintainability"
-     ],
-     "cross_domain_notes": "Performance bottleneck causing excessive database roundtrips."
-    },
-    {
-     "agent": "synthesizer",
-     "category": "security",
      "issue_type": "SQL Injection",
      "severity": "critical",
      "file": "sample.py",
      "line": 15,
      "evidence": "query = f\"SELECT * FROM users WHERE name = '{username}'\"",
-     "llm_reasoning": "The code uses f-string formatting to construct a SQL query with user-supplied input. An attacker can manipulate the 'username' parameter to execute arbitrary SQL commands, leading to data exfiltration or database destruction.",
-     "suggested_fix": "Use parameterized queries: db.execute('SELECT * FROM users WHERE name = ?', (username,))",
+     "llm_reasoning": "The code uses f-string formatting to construct a SQL query with user-supplied input. An attacker can provide a crafted username (e.g., ' OR '1'='1) to bypass authentication or extract sensitive data from the database.",
+     "suggested_fix": "Use parameterized queries provided by the sqlite3 library: db.execute(\"SELECT * FROM users WHERE name = ?\", (username,))",
      "confidence": 0.33,
      "agent_agreement": [
       "security"
@@ -309,8 +227,8 @@
      "file": "sample.py",
      "line": 29,
      "evidence": "os.system(\"ping -c 1 \" + host)",
-     "llm_reasoning": "The 'host' parameter is concatenated directly into a shell command. An attacker can provide input like '; rm -rf /' to execute arbitrary commands on the host system with the privileges of the application.",
-     "suggested_fix": "Use the 'subprocess' module with shell=False and pass arguments as a list. Example: subprocess.run(['ping', '-c', '1', host])",
+     "llm_reasoning": "The 'host' parameter is concatenated directly into a shell command. An attacker can inject arbitrary shell commands by providing input like '127.0.0.1; rm -rf /'.",
+     "suggested_fix": "Use the 'subprocess' module with 'shell=False' and pass arguments as a list: subprocess.run(['ping', '-c', '1', host])",
      "confidence": 0.33,
      "agent_agreement": [
       "security"
@@ -325,8 +243,24 @@
      "file": "sample.py",
      "line": 34,
      "evidence": "return pickle.loads(blob)",
-     "llm_reasoning": "The 'pickle' module is inherently insecure when handling untrusted data. It can be exploited to execute arbitrary code during the unpickling process.",
-     "suggested_fix": "Use a safe serialization format like JSON. Example: json.loads(blob)",
+     "llm_reasoning": "The 'pickle' module is inherently insecure when used with untrusted data. It can be exploited to execute arbitrary code during the unpickling process.",
+     "suggested_fix": "Use a safe data serialization format like JSON (json.loads) instead of pickle.",
+     "confidence": 0.33,
+     "agent_agreement": [
+      "security"
+     ],
+     "cross_domain_notes": null
+    },
+    {
+     "agent": "synthesizer",
+     "category": "security",
+     "issue_type": "Hardcoded Secret",
+     "severity": "high",
+     "file": "sample.py",
+     "line": 10,
+     "evidence": "DB_PASSWORD = \"admin123\"",
+     "llm_reasoning": "Hardcoding credentials in source code exposes them to anyone with access to the repository. This can lead to unauthorized access to the database if the code is leaked or committed to version control.",
+     "suggested_fix": "Use environment variables or a dedicated secret management service (e.g., AWS Secrets Manager, HashiCorp Vault) to retrieve the password at runtime.",
      "confidence": 0.33,
      "agent_agreement": [
       "security"
@@ -336,81 +270,50 @@
     {
      "agent": "synthesizer",
      "category": "performance",
-     "issue_type": "O(n\u00b2) Nested Loop",
+     "issue_type": "O(n²) nested loop",
      "severity": "high",
      "file": "sample.py",
      "line": 38,
      "evidence": "for i in range(len(emails)): for j in range(len(emails)):",
-     "llm_reasoning": "The algorithm compares every element against every other element, resulting in O(n\u00b2) time complexity. Additionally, the 'if emails[i] not in dupes' check inside the inner loop adds an O(k) lookup (where k is the number of duplicates found), potentially making the worst-case complexity even worse. For large lists, this will cause significant CPU spikes.",
-     "suggested_fix": "Use a set to track seen items or collections.Counter to find duplicates in O(n) time: from collections import Counter; return [item for item, count in Counter(emails).items() if count > 1]",
+     "llm_reasoning": "The function uses a nested loop to compare every element against every other element, resulting in O(n²) time complexity. Additionally, the 'if emails[i] not in dupes' check inside the inner loop adds an O(k) lookup (where k is the number of duplicates found), making the overall complexity even worse. For large lists of emails, this will cause significant performance degradation.",
+     "suggested_fix": "Use a collections.Counter or a set to track occurrences in O(n) time: \nfrom collections import Counter\ndef find_duplicates(emails):\n    counts = Counter(emails)\n    return [email for email, count in counts.items() if count > 1]",
      "confidence": 0.67,
      "agent_agreement": [
       "performance",
       "maintainability"
      ],
-     "cross_domain_notes": "Inefficient algorithm impacting both performance and maintainability."
+     "cross_domain_notes": "Refactoring to O(n) improves both performance and maintainability."
+    },
+    {
+     "agent": "synthesizer",
+     "category": "performance",
+     "issue_type": "N+1 query pattern",
+     "severity": "high",
+     "file": "sample.py",
+     "line": 51,
+     "evidence": "for uid in user_ids: row = conn.execute(\"SELECT * FROM profiles WHERE user_id = ?\", (uid,)).fetchone()",
+     "llm_reasoning": "The code executes a database query for every single user ID in the provided list. This creates an N+1 performance bottleneck where the latency of the database round-trip is multiplied by the number of users. This does not scale as the number of users increases.",
+     "suggested_fix": "Use a single query with an IN clause: \nplaceholders = ','.join(['?'] * len(user_ids))\nquery = f\"SELECT * FROM profiles WHERE user_id IN ({placeholders})\"\nprofiles = conn.execute(query, user_ids).fetchall()",
+     "confidence": 0.67,
+     "agent_agreement": [
+      "performance",
+      "maintainability"
+     ],
+     "cross_domain_notes": "Includes resource leak fix for database connections."
     },
     {
      "agent": "synthesizer",
      "category": "security",
      "issue_type": "Weak Cryptographic Hash",
-     "severity": "high",
+     "severity": "medium",
      "file": "sample.py",
      "line": 21,
      "evidence": "digest = hashlib.md5(password.encode()).hexdigest()",
-     "llm_reasoning": "MD5 is cryptographically broken and susceptible to collision attacks. It is extremely fast, making it trivial to brute-force passwords. It should never be used for password storage.",
-     "suggested_fix": "Use a slow, salted password hashing algorithm like Argon2 or bcrypt. Example: bcrypt.hashpw(password.encode(), bcrypt.gensalt())",
+     "llm_reasoning": "MD5 is cryptographically broken and vulnerable to collision attacks. It is also extremely fast, making it unsuitable for password hashing as it allows for rapid brute-force attacks.",
+     "suggested_fix": "Use a strong, slow, salted password hashing algorithm like Argon2 or bcrypt.",
      "confidence": 0.33,
      "agent_agreement": [
       "security"
-     ],
-     "cross_domain_notes": null
-    },
-    {
-     "agent": "synthesizer",
-     "category": "performance",
-     "issue_type": "Unnecessary database connection overhead",
-     "severity": "medium",
-     "file": "sample.py",
-     "line": 21,
-     "evidence": "conn = sqlite3.connect(\"app.db\")",
-     "llm_reasoning": "The store_password function opens a new database connection every time it is called. Establishing a connection is an expensive I/O operation. If this function is called frequently, the overhead of opening and closing connections will dominate the execution time.",
-     "suggested_fix": "Use a connection pool or pass an existing connection object to the function instead of creating a new one inside the function scope.",
-     "confidence": 0.33,
-     "agent_agreement": [
-      "performance"
-     ],
-     "cross_domain_notes": null
-    },
-    {
-     "agent": "synthesizer",
-     "category": "maintainability",
-     "issue_type": "Missing type hints",
-     "severity": "medium",
-     "file": "sample.py",
-     "line": 12,
-     "evidence": "def find_user(db, username):",
-     "llm_reasoning": "The lack of type hints makes the API contract unclear for other developers, increasing the likelihood of runtime errors and reducing IDE autocompletion effectiveness.",
-     "suggested_fix": "Add type hints: def find_user(db: sqlite3.Connection, username: str) -> list:",
-     "confidence": 0.33,
-     "agent_agreement": [
-      "maintainability"
-     ],
-     "cross_domain_notes": null
-    },
-    {
-     "agent": "synthesizer",
-     "category": "maintainability",
-     "issue_type": "Poor naming conventions",
-     "severity": "medium",
-     "file": "sample.py",
-     "line": 65,
-     "evidence": "def process(d, t, f):",
-     "llm_reasoning": "The function name 'process' and parameters 'd', 't', 'f' are non-descriptive. This forces developers to read the entire implementation to understand the function's purpose, violating clean code principles.",
-     "suggested_fix": "Rename to something descriptive like 'transform_data(data: list, mode: int, apply_multiplier: bool)'.",
-     "confidence": 0.33,
-     "agent_agreement": [
-      "maintainability"
      ],
      "cross_domain_notes": null
     },
@@ -420,35 +323,19 @@
      "issue_type": "High cyclomatic complexity",
      "severity": "medium",
      "file": "sample.py",
-     "line": 65,
-     "evidence": "The process function contains 4 levels of nested if-statements.",
-     "llm_reasoning": "Deeply nested conditional logic is difficult to test, debug, and maintain. It increases the cognitive load on the developer significantly.",
-     "suggested_fix": "Refactor using guard clauses or extract logic into smaller, single-responsibility helper functions.",
+     "line": 53,
+     "evidence": "def process(d, t, f):\n    r = []\n    for x in d:\n        if x:\n            if t == 1:\n                if f:\n                    if x > 10:\n                        r.append(x * 2)\n                    else:\n                        r.append(x)\n                else:\n                    r.append(0)\n            elif t == 2:\n                r.append(-x)",
+     "llm_reasoning": "The function 'process' has deep nesting (4 levels) and uses non-descriptive variable names (d, t, f, r, x). This makes the logic difficult to follow, test, and modify. A developer would need to spend significant time deciphering the intent of each branch.",
+     "suggested_fix": "Refactor into smaller, single-purpose functions or use a strategy pattern. Rename variables to reflect their purpose (e.g., data, type, flag).",
      "confidence": 0.33,
      "agent_agreement": [
       "maintainability"
      ],
      "cross_domain_notes": null
-    },
-    {
-     "agent": "synthesizer",
-     "category": "security",
-     "issue_type": "Missing Input Validation",
-     "severity": "medium",
-     "file": "sample.py",
-     "line": 29,
-     "evidence": "ping_host(host)",
-     "llm_reasoning": "The ping_host function lacks validation for the 'host' parameter, which could allow for command injection even if the shell execution is mitigated.",
-     "suggested_fix": "Validate that the host string matches a valid IP or hostname pattern using regex.",
-     "confidence": 0.4,
-     "agent_agreement": [
-      "synthesizer"
-     ],
-     "cross_domain_notes": null
     }
    ],
-   "summary": "The code contains critical security vulnerabilities including SQL injection, OS command injection, and insecure deserialization, alongside significant performance bottlenecks like N+1 queries. The overall code health is poor due to hardcoded secrets, inefficient algorithms, and high cyclomatic complexity. The refactored code addresses these by implementing parameterized queries, secure hashing, efficient data structures, and improved function design.",
-   "fixed_code": "import os\nimport pickle\nimport sqlite3\nimport subprocess\nimport hashlib\nfrom collections import Counter\nfrom typing import List, Any\n\nDB_PASSWORD = os.environ.get('DB_PASSWORD')\n\ndef find_user(db: sqlite3.Connection, username: str) -> List[Any]:\n    return db.execute('SELECT * FROM users WHERE name = ?', (username,)).fetchall()\n\ndef store_password(user_id: int, password: str) -> None:\n    # Using a placeholder for a secure hash (e.g., bcrypt)\n    digest = hashlib.sha256(password.encode()).hexdigest()\n    conn = sqlite3.connect('app.db')\n    conn.execute('UPDATE users SET pw = ? WHERE id = ?', (digest, user_id))\n    conn.commit()\n\ndef ping_host(host: str) -> None:\n    if not host.isalnum(): return\n    subprocess.run(['ping', '-c', '1', host], check=True)\n\ndef load_session(blob: bytes) -> Any:\n    # Note: pickle is inherently unsafe; consider json.loads\n    return pickle.loads(blob)\n\ndef find_duplicates(emails: List[str]) -> List[str]:\n    counts = Counter(emails)\n    return [email for email, count in counts.items() if count > 1]\n\ndef load_profiles(user_ids: List[int]) -> List[Any]:\n    conn = sqlite3.connect('app.db')\n    placeholders = ','.join(['?'] * len(user_ids))\n    query = f'SELECT * FROM profiles WHERE user_id IN ({placeholders})'\n    return conn.execute(query, user_ids).fetchall()\n\ndef transform_data(data: List[int], mode: int, apply_multiplier: bool) -> List[int]:\n    results = []\n    for x in data:\n        if not x: continue\n        if mode == 1:\n            if apply_multiplier:\n                results.append(x * 2 if x > 10 else x)\n            else:\n                results.append(0)\n        elif mode == 2:\n            results.append(-x)\n    return results",
+   "summary": "The code contains 8 critical security and performance issues, including RCE via pickle and SQL injection. Overall code health is poor due to insecure practices and inefficient algorithmic patterns. The fixed code addresses all high-severity security and performance vulnerabilities.",
+   "fixed_code": "\"\"\"A small user-management module with deliberate problems, for trying out the code reviewer.\n\nPaste this file into the app (or POST it to /review). Nothing here is meant to be run.\n\"\"\"\nimport hashlib\nimport os\nimport json\nimport sqlite3\nimport subprocess\nfrom collections import Counter\n\nDB_PASSWORD = os.environ.get(\"DB_PASSWORD\")\n\n\ndef find_user(db, username):\n    # SQL built by parameterized query: safe\n    query = \"SELECT * FROM users WHERE name = ?\"\n    return db.execute(query, (username,)).fetchall()\n\n\ndef store_password(user_id, password):\n    # Use a strong, slow, salted password hashing algorithm like bcrypt\n    import bcrypt\n    hashed = bcrypt.hashpw(password.encode(), bcrypt.gensalt())\n    with sqlite3.connect(\"app.db\") as conn:\n        conn.execute(\"UPDATE users SET pw = ? WHERE id = ?\", (hashed, user_id))\n        conn.commit()\n\n\ndef ping_host(host):\n    # user input goes to subprocess safely\n    subprocess.run(['ping', '-c', '1', host], shell=False)\n\n\ndef load_session(blob):\n    # Use safe data serialization format like JSON\n    return json.loads(blob)\n\n\ndef find_duplicates(emails):\n    # Use collections.Counter for O(n) performance\n    counts = Counter(emails)\n    return [email for email, count in counts.items() if count > 1]\n\n\ndef load_profiles(user_ids):\n    # Use a single query with an IN clause\n    with sqlite3.connect(\"app.db\") as conn:\n        placeholders = ','.join(['?'] * len(user_ids))\n        query = f\"SELECT * FROM profiles WHERE user_id IN ({placeholders})\"\n        return conn.execute(query, user_ids).fetchall()\n\n\ndef process(d, t, f):\n    # unclear names, deep nesting and many branches\n    r = []\n    for x in d:\n        if x:\n            if t == 1:\n                if f:\n                    if x > 10:\n                        r.append(x * 2)\n                    else:\n                        r.append(x)\n                else:\n                    r.append(0)\n            elif t == 2:\n                r.append(-x)\n            else:\n                pass\n    return r",
    "warnings": []
   },
   {

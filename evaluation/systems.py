@@ -2,7 +2,7 @@
 
 tools_only            static analysers alone, no LLM (floor: what the tools give you for free)
 single_llm            one Gemini call, one generic prompt, no tools, no agents
-multi_agent_no_tools  the full graph (3 specialists + synthesizer) with the static findings withheld
+multi_agent_no_tools  the full graph (specialists, checker, synthesizer) with the static findings withheld
 multi_agent           the full system: static findings ground the specialists
 
 Comparing them separates the contribution of each idea: tools_only vs multi_agent is

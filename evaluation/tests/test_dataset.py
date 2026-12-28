@@ -36,7 +36,7 @@ def test_published_samples_contain_no_markers_and_keep_line_numbers(truth):
 
 def test_published_names_do_not_leak_the_answer(truth):
     for entry in truth:
-        assert re.fullmatch(r"(dev|test)/[dt]\d\d\.(py|js)", entry["file"]), entry["file"]
+        assert re.fullmatch(r"(dev|test|holdout)/[dth]\d\d\.(py|js)", entry["file"]), entry["file"]
 
 
 def test_category_is_consistent_with_class(truth):

@@ -119,12 +119,13 @@ def split_report(split: str, truth: dict, systems: list[str]):
     out = [f"### {split} split — {n_labels} labels in {sum(1 for e in truth.values() if split in ('all', e['split']))} files "
            f"({n_clean} clean)\n"]
 
-    rows = [["system", "precision", "recall", "F1", "clean-file false alarms", "FP / clean file",
+    rows = [["system", "files scored", "precision", "recall", "F1", "clean-file false alarms", "FP / clean file",
              "duplicate rate", "severity exact / ±1", "failed", "avg latency", "LLM calls / file"]]
     for system, (results, failed, used) in scored.items():
         s = summarize(results)
         rows.append([
             f"**{system}**" if system == "multi_agent" else system,
+            str(len(results)),
             with_ci(results, None, "precision"), with_ci(results, None, "recall"), with_ci(results, None, "f1"),
             rate(round((s["clean_false_alarm_rate"] or 0) * s["clean_files"]), s["clean_files"]),
             pct(s["fp_per_clean_file"]), pct(s["duplicate_rate"]),
@@ -190,7 +191,7 @@ def error_analysis(scored: dict, system: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--splits", nargs="+", default=["test", "dev"], choices=["test", "dev", "all"])
+    parser.add_argument("--splits", nargs="+", default=["holdout", "dev"], choices=["test", "dev", "holdout", "all"])
     parser.add_argument("--systems", nargs="+", default=SYSTEM_ORDER)
     parser.add_argument("--no-write", action="store_true")
     args = parser.parse_args()
@@ -202,7 +203,7 @@ def main() -> int:
     for split in args.splits:
         text, scored = split_report(split, truth, args.systems)
         sections.append(text)
-        if split == "test" or not last_scored:
+        if split == "holdout" or not last_scored:
             last_scored = scored
 
     report = "\n".join(sections)

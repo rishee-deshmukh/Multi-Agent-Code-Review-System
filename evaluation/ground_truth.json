@@ -673,6 +673,132 @@
       ]
     },
     {
+      "file": "dev/d43.py",
+      "split": "dev",
+      "language": "python",
+      "origin": "dataset/src/dev/043_vuln_calculator.py",
+      "labels": [
+        {
+          "line": 9,
+          "class": "code_injection",
+          "category": "security",
+          "severity": "critical",
+          "cwe": "CWE-94",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "dev/d44.py",
+      "split": "dev",
+      "language": "python",
+      "origin": "dataset/src/dev/044_vuln_mailer.py",
+      "labels": [
+        {
+          "line": 4,
+          "class": "hardcoded_credentials",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-259",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "dev/d45.py",
+      "split": "dev",
+      "language": "python",
+      "origin": "dataset/src/dev/045_vuln_partner_client.py",
+      "labels": [
+        {
+          "line": 7,
+          "class": "tls_verification",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-295",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "dev/d46.js",
+      "split": "dev",
+      "language": "javascript",
+      "origin": "dataset/src/dev/046_vuln_accounts.js",
+      "labels": [
+        {
+          "line": 4,
+          "class": "weak_crypto",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-326",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "dev/d47.js",
+      "split": "dev",
+      "language": "javascript",
+      "origin": "dataset/src/dev/047_vuln_reset.js",
+      "labels": [
+        {
+          "line": 2,
+          "class": "insecure_random",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-330",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "dev/d48.py",
+      "split": "dev",
+      "language": "python",
+      "origin": "dataset/src/dev/048_vuln_server.py",
+      "labels": [
+        {
+          "line": 12,
+          "class": "debug_enabled",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-215",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "dev/d49.js",
+      "split": "dev",
+      "language": "javascript",
+      "origin": "dataset/src/dev/049_vuln_reports.js",
+      "labels": [
+        {
+          "line": 7,
+          "class": "sync_blocking",
+          "category": "performance",
+          "severity": "medium",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
       "file": "test/t01.js",
       "split": "test",
       "language": "javascript",
@@ -1770,6 +1896,935 @@
           "cwe": "CWE-22",
           "ambiguous": false,
           "note": "members may be absolute or contain ../ and are written outside dest"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h01.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/c01_task_board.py",
+      "labels": [],
+      "notes": [
+        "clean: the only interpolated part is a column name taken from a fixed map"
+      ]
+    },
+    {
+      "file": "holdout/h02.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/c02_statement_download.py",
+      "labels": [],
+      "notes": [
+        "clean: resolved path must stay inside the caller's own folder"
+      ]
+    },
+    {
+      "file": "holdout/h03.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/c03_ticket_list.js",
+      "labels": [],
+      "notes": [
+        "clean: bound parameters, ownership filter, bounded page size"
+      ]
+    },
+    {
+      "file": "holdout/h04.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/c04_service_status.py",
+      "labels": [],
+      "notes": [
+        "clean: argument list, no shell, allowlisted name, timeout"
+      ]
+    },
+    {
+      "file": "holdout/h05.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/c05_branch_log.js",
+      "labels": [],
+      "notes": [
+        "clean: execFile without shell, name cannot start with \"-\", \"--\" ends revisions"
+      ]
+    },
+    {
+      "file": "holdout/h06.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/c06_rate_quote.py",
+      "labels": [],
+      "notes": [
+        "clean: fixed host, encoded and allowlisted parameters, TLS verification on by default, timeout"
+      ]
+    },
+    {
+      "file": "holdout/h07.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/c07_password_check.js",
+      "labels": [],
+      "notes": [
+        "clean: async scrypt with strong cost, random salt, constant-time compare"
+      ]
+    },
+    {
+      "file": "holdout/h08.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/c08_order_views.py",
+      "labels": [],
+      "notes": [
+        "clean: ownership enforced in the query, related rows prefetched"
+      ]
+    },
+    {
+      "file": "holdout/h09.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/c09_after_checkout.js",
+      "labels": [],
+      "notes": [
+        "clean: redirect target comes from a fixed map"
+      ]
+    },
+    {
+      "file": "holdout/h10.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/c10_attachment_upload.py",
+      "labels": [],
+      "notes": [
+        "clean: bounded read, content check, server-chosen name; a sync handler runs in a thread pool"
+      ]
+    },
+    {
+      "file": "holdout/h11.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/c11_supplier_feed.py",
+      "labels": [],
+      "notes": [
+        "clean: defusedxml rejects entity tricks (its errors are ValueErrors), body size capped"
+      ]
+    },
+    {
+      "file": "holdout/h12.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/c12_profile_card.py",
+      "labels": [],
+      "notes": [
+        "clean: both values escaped before they reach the page"
+      ]
+    },
+    {
+      "file": "holdout/h13.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/c13_tag_lookup.js",
+      "labels": [],
+      "notes": [
+        "clean, hard negative: only placeholders are interpolated, one query for all ids"
+      ]
+    },
+    {
+      "file": "holdout/h14.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/c14_access_log_summary.py",
+      "labels": [],
+      "notes": [
+        "clean: streams the file, compiles the pattern once"
+      ]
+    },
+    {
+      "file": "holdout/h15.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/c15_search_box.js",
+      "labels": [],
+      "notes": [
+        "clean: debounced, stale requests aborted, text inserted as text"
+      ]
+    },
+    {
+      "file": "holdout/h16.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/c16_feature_config.py",
+      "labels": [],
+      "notes": [
+        "clean: safe_load, type checked"
+      ]
+    },
+    {
+      "file": "holdout/h17.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/c17_bulk_resize.js",
+      "labels": [],
+      "notes": [
+        "clean, hard negative: await inside a loop is deliberate here, it bounds concurrency"
+      ]
+    },
+    {
+      "file": "holdout/h18.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/c18_shipping_cost.py",
+      "labels": [],
+      "notes": [
+        "clean"
+      ]
+    },
+    {
+      "file": "holdout/h19.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/c19_shift_planner.py",
+      "labels": [],
+      "notes": [
+        "clean: one pass over workers per shift is the work itself, not a repeated lookup"
+      ]
+    },
+    {
+      "file": "holdout/h20.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/c20_webhook_receiver.js",
+      "labels": [],
+      "notes": [
+        "clean: signed with timestamp window, constant-time compare, size limit, secret from environment"
+      ]
+    },
+    {
+      "file": "holdout/h21.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v01_library_search.py",
+      "labels": [
+        {
+          "line": 17,
+          "class": "sql_injection",
+          "category": "security",
+          "severity": "critical",
+          "cwe": "CWE-89",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h22.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/v02_clinic_schedule.js",
+      "labels": [
+        {
+          "line": 11,
+          "class": "sql_injection",
+          "category": "security",
+          "severity": "critical",
+          "cwe": "CWE-89",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h23.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v03_archive_project.py",
+      "labels": [
+        {
+          "line": 16,
+          "class": "command_injection",
+          "category": "security",
+          "severity": "critical",
+          "cwe": "CWE-77",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h24.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/v04_thumbnails.js",
+      "labels": [
+        {
+          "line": 13,
+          "class": "command_injection",
+          "category": "security",
+          "severity": "critical",
+          "cwe": "CWE-77",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h25.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/v05_computed_columns.js",
+      "labels": [
+        {
+          "line": 11,
+          "class": "code_injection",
+          "category": "security",
+          "severity": "critical",
+          "cwe": "CWE-94",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h26.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v06_saved_cart.py",
+      "labels": [
+        {
+          "line": 14,
+          "class": "deserialization",
+          "category": "security",
+          "severity": "critical",
+          "cwe": "CWE-502",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h27.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v07_job_submit.py",
+      "labels": [
+        {
+          "line": 13,
+          "class": "deserialization",
+          "category": "security",
+          "severity": "critical",
+          "cwe": "CWE-502",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h28.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v08_invoice_download.py",
+      "labels": [
+        {
+          "line": 18,
+          "class": "path_traversal",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-22",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h29.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/v09_theme_loader.js",
+      "labels": [
+        {
+          "line": 11,
+          "class": "path_traversal",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-22",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h30.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/v10_review_list.js",
+      "labels": [
+        {
+          "line": 8,
+          "class": "xss",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-79",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h31.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v11_search_page.py",
+      "labels": [
+        {
+          "line": 13,
+          "class": "xss",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-79",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h32.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v12_webhook_test.py",
+      "labels": [
+        {
+          "line": 15,
+          "class": "ssrf",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-918",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h33.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/v13_image_proxy.js",
+      "labels": [
+        {
+          "line": 11,
+          "class": "ssrf",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-918",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h34.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v14_staff_directory.py",
+      "labels": [
+        {
+          "line": 12,
+          "class": "ldap_injection",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-90",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h35.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/v15_sign_in_return.js",
+      "labels": [
+        {
+          "line": 14,
+          "class": "open_redirect",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-601",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h36.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v16_newsletter_leave.py",
+      "labels": [
+        {
+          "line": 12,
+          "class": "open_redirect",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-601",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h37.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v17_catalog_upload.py",
+      "labels": [
+        {
+          "line": 14,
+          "class": "xml_parsing",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-611",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h38.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/v18_developer_keys.js",
+      "labels": [
+        {
+          "line": 3,
+          "class": "hardcoded_credentials",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-259",
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 9,
+          "class": "insecure_random",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-330",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h39.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v19_metrics_push.py",
+      "labels": [
+        {
+          "line": 5,
+          "class": "hardcoded_credentials",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-259",
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 11,
+          "class": "tls_verification",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-295",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h40.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v20_member_signup.py",
+      "labels": [
+        {
+          "line": 6,
+          "class": "weak_crypto",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-326",
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 7,
+          "class": "insecure_random",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-330",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h41.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/v21_note_vault.js",
+      "labels": [
+        {
+          "line": 4,
+          "class": "weak_crypto",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-326",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h42.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/v22_usage_export.py",
+      "labels": [
+        {
+          "line": 7,
+          "class": "command_injection",
+          "category": "security",
+          "severity": "critical",
+          "cwe": "CWE-77",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h43.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/w01_lending_desk.py",
+      "labels": [
+        {
+          "line": 50,
+          "class": "sql_injection",
+          "category": "security",
+          "severity": "critical",
+          "cwe": "CWE-89",
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 67,
+          "class": "quadratic",
+          "category": "performance",
+          "severity": "high",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 82,
+          "class": "repeated_work",
+          "category": "performance",
+          "severity": "medium",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 83,
+          "class": "quadratic",
+          "category": "performance",
+          "severity": "medium",
+          "cwe": null,
+          "ambiguous": true,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h44.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/w02_order_digest.js",
+      "labels": [
+        {
+          "line": 10,
+          "class": "hardcoded_credentials",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-259",
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 39,
+          "class": "io_in_loop",
+          "category": "performance",
+          "severity": "high",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 48,
+          "class": "quadratic",
+          "category": "performance",
+          "severity": "high",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h45.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/w03_class_booking.py",
+      "labels": [
+        {
+          "line": 26,
+          "class": "weak_crypto",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-326",
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 60,
+          "class": "io_in_loop",
+          "category": "performance",
+          "severity": "high",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 68,
+          "class": "string_concat_loop",
+          "category": "performance",
+          "severity": "low",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h46.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/w04_sensor_gateway.js",
+      "labels": [
+        {
+          "line": 14,
+          "class": "tls_verification",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-295",
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 34,
+          "class": "repeated_work",
+          "category": "performance",
+          "severity": "medium",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 40,
+          "class": "sync_blocking",
+          "category": "performance",
+          "severity": "medium",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h47.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/w05_recipe_service.py",
+      "labels": [
+        {
+          "line": 42,
+          "class": "command_injection",
+          "category": "security",
+          "severity": "critical",
+          "cwe": "CWE-77",
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 53,
+          "class": "missing_validation",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-20",
+          "ambiguous": false,
+          "note": "a negative quantity gives a negative charge"
+        },
+        {
+          "line": 64,
+          "class": "sync_blocking",
+          "category": "performance",
+          "severity": "medium",
+          "cwe": null,
+          "ambiguous": false,
+          "note": "blocks the event loop inside an async handler"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h48.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/w06_maintenance_console.py",
+      "labels": [
+        {
+          "line": 35,
+          "class": "path_traversal",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-22",
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 56,
+          "class": "code_injection",
+          "category": "security",
+          "severity": "critical",
+          "cwe": "CWE-94",
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 65,
+          "class": "debug_enabled",
+          "category": "security",
+          "severity": "medium",
+          "cwe": "CWE-215",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h49.js",
+      "split": "holdout",
+      "language": "javascript",
+      "origin": "dataset/src/holdout/w07_episode_pages.js",
+      "labels": [
+        {
+          "line": 19,
+          "class": "quadratic",
+          "category": "performance",
+          "severity": "high",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 29,
+          "class": "io_in_loop",
+          "category": "performance",
+          "severity": "high",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 51,
+          "class": "xss",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-79",
+          "ambiguous": false,
+          "note": ""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "holdout/h50.py",
+      "split": "holdout",
+      "language": "python",
+      "origin": "dataset/src/holdout/w08_parking_charges.py",
+      "labels": [
+        {
+          "line": 9,
+          "class": "hardcoded_credentials",
+          "category": "security",
+          "severity": "high",
+          "cwe": "CWE-259",
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 39,
+          "class": "quadratic",
+          "category": "performance",
+          "severity": "high",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 49,
+          "class": "repeated_work",
+          "category": "performance",
+          "severity": "medium",
+          "cwe": null,
+          "ambiguous": false,
+          "note": ""
+        },
+        {
+          "line": 50,
+          "class": "quadratic",
+          "category": "performance",
+          "severity": "medium",
+          "cwe": null,
+          "ambiguous": true,
+          "note": ""
         }
       ],
       "notes": []
