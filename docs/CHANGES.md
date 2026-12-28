@@ -87,7 +87,7 @@ What replaced it:
 - `evaluation/README.md` documents the protocol and the threats to validity.
 - `prep_dataset.py` was deleted; `build_dataset.py` replaces it.
 
-## 3. Results (`evaluation/results/`)
+## 3. Results for the first design (now in `evaluation/results/v1/`)
 
 The paid-key run was completed for all four systems on the 67-file test split. The result is negative for the
 multi-agent design:
@@ -101,7 +101,7 @@ multi-agent design:
 
 One prompt matches the static tools, and the pipeline is worse than both because it reports many false positives.
 A replay of the committed cache reproduces every prediction (4 systems × 97 files, 0 differences). Intervals,
-per-class tables and every false positive are in `RESULTS.md` and `errors.md`. A later replay traced part of the noise to the synthesizer's own additions; see the README.
+per-class tables and every false positive are in `results/v1/`. Section 8 describes what changed because of this.
 
 ## 4. Packaging and abuse protection
 
@@ -146,14 +146,24 @@ The live demo has since moved to Vercel (PR #13).
 
 All run offline with the LLM faked. The normalizer tests were written so that they fail against the previous implementation.
 
-## 8. Known limitations left in place
+## 8. Checker step and fewer false alarms
 
-- The evaluation is small and synthetic: one labeler, 67 files, one run per system, a small model, and labels and
-  static rules share an author.
+- **Specialist prompts** share a reporting bar, and an empty result is a normal answer.
+- **`server/agents/checker.py`** (new): one model call that rejects findings which do not hold up. If it fails, findings
+  are kept, a warning is added and the code is returned unchanged.
+- **Synthesizer**: changes code only for a confirmed security or performance finding. Maintainability notes and its own
+  additions are shown as suggestions.
+- **Holdout split** (50 files), protocol and result in `evaluation/HOLDOUT.md`. Against the previous pipeline: clean files
+  returned unchanged went from 0 to 17 of 20, and F1 from 0.34 to 0.76. The F1 interval overlaps those of one prompt and
+  the static tools alone, so it is not shown to beat either.
+
+## 9. Known limitations left in place
+
+- The evaluation is small and synthetic: one labeler, 50 holdout files, one run per system, a small model, and the files,
+  prompts and static rules share an author.
 - TypeScript files are routed to the JavaScript path and produce parse errors.
 - Rate limits are in-memory, per process.
-- The specialist prompts still describe the performance agent as receiving only ESLint findings, although Ruff findings now
-  reach it. They were left alone on purpose: any edit invalidates the evaluation cache.
+- Reported line numbers can be off in longer files.
 
 ## Pull requests merged into `main`
 
