@@ -1,8 +1,8 @@
 # Changes since the initial import
 
 This file records what changed between the first commit (`1ca0f6f`, "Inital project import", 2026-10-28) and
-`main` today (`1e94915`, merge of PR #10, 2026-10-29). It is a map of the work, not a replacement for the commit
-history; every item below can be traced to a commit or pull request.
+`main` as of `1e94915` (merge of PR #10, 2026-10-29). It is a snapshot; later work is in the pull requests. It is a map
+of the work, not a replacement for the commit history; every item below can be traced to a commit or pull request.
 
 **Size of the change:** 909 files, +19,812 / −1,808 lines. Most of that is data, not code: 644 cached LLM responses,
 97 evaluation sources (30 dev + 67 test) and their 97 published copies. Two files were removed, none of the original
@@ -101,7 +101,7 @@ multi-agent design:
 
 One prompt matches the static tools, and the pipeline is worse than both because it reports many false positives.
 A replay of the committed cache reproduces every prediction (4 systems × 97 files, 0 differences). Intervals,
-per-class tables and every false positive are in `RESULTS.md` and `errors.md`. The cause of the noise is untested.
+per-class tables and every false positive are in `RESULTS.md` and `errors.md`. A later replay traced part of the noise to the synthesizer's own additions; see the README.
 
 ## 4. Packaging and abuse protection
 
@@ -117,12 +117,13 @@ per-class tables and every false positive are in `RESULTS.md` and `errors.md`. T
 - **CI** (`.github/workflows/ci.yml`): server and evaluation tests with the real analysers, dataset checks, client build,
   and an image smoke test (`scripts/smoke_test.sh`) that runs with no API key.
 - **Client**: `client/src/api.ts` adds `API_BASE` (`VITE_API_BASE`) and `errorMessage()`; `ProgressPanel` uses them.
-- **`vercel.json` removed**: the app is now one container.
+- **`vercel.json` removed**: the app became one container. A new `vercel.json` came with the later Vercel move (PR #13).
 
 ## 5. Deployment
 
 `render.yaml` is a blueprint for the Docker image. The app was first deployed at https://code-review-v2i1.onrender.com on
 Render's free tier, which sleeps when idle (first request up to a minute) and takes about 30 seconds per review.
+The live demo has since moved to Vercel (PR #13).
 
 ## 6. Documentation, license and cleanup
 
@@ -138,7 +139,7 @@ Render's free tier, which sleeps when idle (first request up to a minute) and ta
 
 ## 7. Tests
 
-| | Before | Now |
+| | Before | At PR #10 |
 |---|---|---|
 | Server (`server/tests`) | none | 66 |
 | Evaluation (`evaluation/tests`) | none | 97 |

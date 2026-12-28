@@ -12,11 +12,11 @@ strict scorer, and confidence intervals. Results are generated into
 |---|---|---|
 | `tools_only` | Semgrep + Bandit + Ruff + ESLint, no LLM | the floor: what static analysis gives you for free |
 | `single_llm` | one Gemini call, one generic prompt, no tools | the cheap alternative to this whole project |
-| `multi_agent_no_tools` | full graph, static findings withheld | value of the agent structure |
+| `multi_agent_no_tools` | full graph, static findings withheld | against `single_llm`: the multi-agent design as built (threat 9) |
 | `multi_agent` | full system: tools ground the agents | value of grounding in static analysis |
 
 `tools_only` vs `multi_agent` is the value of the LLMs; `single_llm` vs
-`multi_agent_no_tools` is the value of splitting the work across agents;
+`multi_agent_no_tools` compares one prompt with the multi-agent design as built;
 `multi_agent_no_tools` vs `multi_agent` is the value of grounding. Only **security
 and performance** are scored; maintainability has no objective ground truth.
 
@@ -92,8 +92,8 @@ First live run (needs `GEMINI_API_KEY`): `python run_eval.py --system all --min-
 `python sensitivity.py` prints precision with unclassifiable predictions dropped (a diagnostic, see its docstring).
 
 **Free-tier budget.** The free tier allows 15 requests/minute and 500 requests/day per model
-(check your own limits). One full pass over every system is roughly 900 calls (about 870 distinct
-prompts), so on the free tier expect to spend two days: the run stops cleanly at the daily limit (exit code 2) and
+(check your own limits). One full pass over every system is 873 calls, 644 of them distinct
+prompts, so on the free tier expect to spend two days: the run stops cleanly at the daily limit (exit code 2) and
 `python run_eval.py --system all --min-interval 5 --resume` carries on after the reset
 (midnight Pacific). Already-cached calls cost nothing, and `--resume` re-runs only files that
 errored or ran with a failed agent. A file in which any agent failed is never scored with
@@ -129,3 +129,8 @@ affected entries. `--resume` continues an interrupted run. Run with `--workers 1
    deterministic; the cache pins the published run, it does not prove stability.
 8. **Do not tune on `test`.** If you change prompts or rules after looking at `test`
    results, that split is spent: say so and write a fresh held-out set.
+9. **`single_llm` vs `multi_agent_no_tools` does not isolate the split into agents.** The
+   prompts set different reporting bars (`single_llm`: "Report only real problems"; security
+   specialist: "Never skip an issue because you are unsure"), and the synthesizer is also told
+   to add findings of its own. The result holds for the system as built; it does not show
+   that splitting the work causes the loss.

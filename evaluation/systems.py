@@ -6,8 +6,9 @@ multi_agent_no_tools  the full graph (3 specialists + synthesizer) with the stat
 multi_agent           the full system: static findings ground the specialists
 
 Comparing them separates the contribution of each idea: tools_only vs multi_agent is
-the value of the LLMs; single_llm vs multi_agent_no_tools is the value of the agent
-structure; multi_agent_no_tools vs multi_agent is the value of grounding.
+the value of the LLMs; single_llm vs multi_agent_no_tools compares one prompt with the
+multi-agent design as built (the reporting bars differ too, so it does not isolate the
+split into agents); multi_agent_no_tools vs multi_agent is the value of grounding.
 Only security and performance predictions are scored: maintainability has no
 objective ground truth.
 """
