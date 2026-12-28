@@ -7,9 +7,7 @@ from tests.conftest import make_issue
 def state(*issues):
     return {
         "code": "orig", "filename": "app.py",
-        "security_issues": [i for i in issues if i.agent == "security"],
-        "performance_issues": [i for i in issues if i.agent == "performance"],
-        "maintainability_issues": [i for i in issues if i.agent == "maintainability"],
+        "confirmed_issues": list(issues),
     }
 
 

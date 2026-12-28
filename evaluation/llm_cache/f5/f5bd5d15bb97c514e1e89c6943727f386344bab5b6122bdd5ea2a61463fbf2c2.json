@@ -1,0 +1,1 @@
+{"model": "gemini-3.1-flash-lite", "text": "[\n  {\n    \"index\": 0,\n    \"reason\": \"The code uses prefetch_related('lines__product') in the query, which avoids the N+1 problem by fetching all related products in a single additional query.\",\n    \"real\": false\n  }\n]", "seconds": 1.327}

@@ -1,0 +1,1879 @@
+{
+ "system": "multi_agent",
+ "model": "gemini-3.1-flash-lite",
+ "files": {
+  "holdout/h01.py": {
+   "predictions": [
+    {
+     "line": 19,
+     "category": "security",
+     "issue_type": "SQL Injection (Order By Clause)",
+     "severity": "high",
+     "class": "sql_injection",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 17,
+     "category": "performance",
+     "issue_type": "Database Connection Management",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 12,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 6.49,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h02.py": {
+   "predictions": [
+    {
+     "line": 13,
+     "category": "security",
+     "issue_type": "Insecure and Blocking File Access",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 13,
+     "category": "security",
+     "issue_type": "IDOR / Path Traversal",
+     "severity": "high",
+     "class": "path_traversal",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.11,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h03.js": {
+   "predictions": [
+    {
+     "line": 11,
+     "category": "performance",
+     "issue_type": "Inefficient Pagination Strategy",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 8,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 5.4,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h04.py": {
+   "predictions": [
+    {
+     "line": 10,
+     "category": "security",
+     "issue_type": "Subprocess Execution Vulnerability and Error Handling",
+     "severity": "medium",
+     "class": "command_injection",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 9,
+     "category": "performance",
+     "issue_type": "Performance Overhead",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 8,
+     "category": "security",
+     "issue_type": "Time-of-check to time-of-use (TOCTOU)",
+     "severity": "low",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.68,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h05.js": {
+   "predictions": [
+    {
+     "line": 13,
+     "category": "performance",
+     "issue_type": "Performance Bottlenecks",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 15,
+     "category": "security",
+     "issue_type": "Command Execution and Async Handling",
+     "severity": "medium",
+     "class": "command_injection",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 15,
+     "category": "security",
+     "issue_type": "Denial of Service",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 9,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.0,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h06.py": {
+   "predictions": [
+    {
+     "line": 8,
+     "category": "performance",
+     "issue_type": "N+1 Network Requests",
+     "severity": "critical",
+     "class": "io_in_loop",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 16,
+     "category": "security",
+     "issue_type": "Insecure and Fragile Error Handling",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 17,
+     "category": "security",
+     "issue_type": "Lack of Response Validation",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 12,
+     "category": "security",
+     "issue_type": "Missing Request Retries",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.06,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h07.js": {
+   "predictions": [
+    {
+     "line": 12,
+     "category": "security",
+     "issue_type": "Insecure and Blocking Data Handling",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 17,
+     "category": "security",
+     "issue_type": "Timing Attack Vulnerability",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 10,
+     "category": "security",
+     "issue_type": "Missing Input Length Limit",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 6.26,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h08.py": {
+   "predictions": [
+    {
+     "line": 12,
+     "category": "security",
+     "issue_type": "Insecure Direct Object Reference (IDOR)",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 16,
+     "category": "performance",
+     "issue_type": "N+1 query potential",
+     "severity": "medium",
+     "class": "io_in_loop",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 9,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 4.96,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h09.js": {
+   "predictions": [
+    {
+     "line": 11,
+     "category": "security",
+     "issue_type": "Open Redirect Vulnerability",
+     "severity": "high",
+     "class": "open_redirect",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 11,
+     "category": "security",
+     "issue_type": "False Positive: SQL Injection",
+     "severity": "low",
+     "class": "sql_injection",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 12,
+     "category": "security",
+     "issue_type": "False Positive: Open Redirect",
+     "severity": "low",
+     "class": "open_redirect",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 5.37,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h10.py": {
+   "predictions": [
+    {
+     "line": 22,
+     "category": "security",
+     "issue_type": "Unsafe Blocking File I/O and Resource Exhaustion",
+     "severity": "critical",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 22,
+     "category": "security",
+     "issue_type": "Missing Filename Sanitization",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 19,
+     "category": "security",
+     "issue_type": "Insecure File Validation",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.4,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h11.py": {
+   "predictions": [
+    {
+     "line": 13,
+     "category": "security",
+     "issue_type": "XML Security and Memory Exhaustion",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 10,
+     "category": "security",
+     "issue_type": "Missing Content-Type validation",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.06,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h12.py": {
+   "predictions": [
+    {
+     "line": 18,
+     "category": "security",
+     "issue_type": "Insecure and Inefficient HTML Rendering",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 11,
+     "category": "security",
+     "issue_type": "Missing Input Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 6.79,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h13.js": {
+   "predictions": [
+    {
+     "line": 9,
+     "category": "performance",
+     "issue_type": "Unbounded Result Set",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 5,
+     "category": "security",
+     "issue_type": "Missing Input Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 10,
+     "category": "security",
+     "issue_type": "False Positive: SQL Injection",
+     "severity": "low",
+     "class": "sql_injection",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 6.32,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h14.py": {
+   "predictions": [
+    {
+     "line": 9,
+     "category": "security",
+     "issue_type": "Path Traversal",
+     "severity": "high",
+     "class": "path_traversal",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 9,
+     "category": "security",
+     "issue_type": "Insecure File Handling",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 8,
+     "category": "performance",
+     "issue_type": "Memory Exhaustion",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 4,
+     "category": "performance",
+     "issue_type": "Inefficient Regex Compilation",
+     "severity": "medium",
+     "class": "repeated_work",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 6.77,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h15.js": {
+   "predictions": [
+    {
+     "line": 14,
+     "category": "performance",
+     "issue_type": "DOM Performance Optimization",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 13,
+     "category": "security",
+     "issue_type": "Reflected Cross-Site Scripting (XSS)",
+     "severity": "medium",
+     "class": "xss",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 5,
+     "category": "security",
+     "issue_type": "Missing Input Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 10,
+     "category": "security",
+     "issue_type": "Potential Denial of Service (DoS) via Unbounded Input",
+     "severity": "low",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 6.56,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h16.py": {
+   "predictions": [
+    {
+     "line": 9,
+     "category": "security",
+     "issue_type": "Path Traversal",
+     "severity": "high",
+     "class": "path_traversal",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 11,
+     "category": "security",
+     "issue_type": "Unsafe and inefficient file I/O",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 5.84,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h17.js": {
+   "predictions": [
+    {
+     "line": 13,
+     "category": "security",
+     "issue_type": "Uncaught Exception in Worker Execution",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 3,
+     "category": "security",
+     "issue_type": "Input Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 11,
+     "category": "performance",
+     "issue_type": "False positive: no-await-in-loop",
+     "severity": "low",
+     "class": "io_in_loop",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 5.59,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h18.py": {
+   "predictions": [
+    {
+     "line": 12,
+     "category": "security",
+     "issue_type": "Floating Point Precision Error",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 8,
+     "category": "security",
+     "issue_type": "Input Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 5.33,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h19.py": {
+   "predictions": [
+    {
+     "line": 41,
+     "category": "performance",
+     "issue_type": "Performance: O(N * M) linear search in loop",
+     "severity": "medium",
+     "class": "quadratic",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 31,
+     "category": "security",
+     "issue_type": "Missing input validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 36,
+     "category": "security",
+     "issue_type": "Denial of Service (Algorithmic Complexity)",
+     "severity": "low",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 40,
+     "category": "security",
+     "issue_type": "Insecure Exception Handling (Information Disclosure)",
+     "severity": "low",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 43,
+     "category": "performance",
+     "issue_type": "Inefficient string concatenation in error message",
+     "severity": "low",
+     "class": "string_concat_loop",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.47,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h20.js": {
+   "predictions": [
+    {
+     "line": 14,
+     "category": "security",
+     "issue_type": "Timing Attack Vulnerability",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 11,
+     "category": "performance",
+     "issue_type": "Synchronous Cryptographic Blocking",
+     "severity": "medium",
+     "class": "sync_blocking",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 18,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 27,
+     "category": "performance",
+     "issue_type": "Potential Denial of Service (Event Loop Blocking)",
+     "severity": "low",
+     "class": "sync_blocking",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 6.93,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h21.py": {
+   "predictions": [
+    {
+     "line": 17,
+     "category": "security",
+     "issue_type": "SQL Injection",
+     "severity": "critical",
+     "class": "sql_injection",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 12,
+     "category": "performance",
+     "issue_type": "Connection Overhead",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 11,
+     "category": "security",
+     "issue_type": "Missing Input Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 6.73,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h22.js": {
+   "predictions": [
+    {
+     "line": 11,
+     "category": "security",
+     "issue_type": "SQL Injection",
+     "severity": "critical",
+     "class": "sql_injection",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 7,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 6.3,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h23.py": {
+   "predictions": [
+    {
+     "line": 16,
+     "category": "security",
+     "issue_type": "OS Command Injection and Path Traversal",
+     "severity": "critical",
+     "class": "command_injection",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 9,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.04,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h24.js": {
+   "predictions": [
+    {
+     "line": 13,
+     "category": "security",
+     "issue_type": "Insecure and Inefficient Image Processing",
+     "severity": "critical",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 8,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.57,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h25.js": {
+   "predictions": [
+    {
+     "line": 11,
+     "category": "security",
+     "issue_type": "Remote Code Execution via Dynamic Evaluation",
+     "severity": "critical",
+     "class": "code_injection",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 11,
+     "category": "security",
+     "issue_type": "Denial of Service (DoS) via Unbounded Formula Execution",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 10,
+     "category": "security",
+     "issue_type": "Insecure Direct Object Reference and Missing Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 11,
+     "category": "performance",
+     "issue_type": "Inefficient Object Spreading",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.7,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h26.py": {
+   "predictions": [
+    {
+     "line": 14,
+     "category": "security",
+     "issue_type": "Insecure Deserialization and Missing Integrity Protection",
+     "severity": "critical",
+     "class": "deserialization",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 6,
+     "category": "security",
+     "issue_type": "Missing Secret Key",
+     "severity": "high",
+     "class": "hardcoded_credentials",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 6.56,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h27.py": {
+   "predictions": [
+    {
+     "line": 13,
+     "category": "security",
+     "issue_type": "Insecure Deserialization",
+     "severity": "critical",
+     "class": "deserialization",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 13,
+     "category": "security",
+     "issue_type": "Missing Input Size Limit",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.99,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h28.py": {
+   "predictions": [
+    {
+     "line": 15,
+     "category": "security",
+     "issue_type": "Path Traversal",
+     "severity": "critical",
+     "class": "path_traversal",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 16,
+     "category": "performance",
+     "issue_type": "Blocking I/O in Request Handler",
+     "severity": "medium",
+     "class": "sync_blocking",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 10,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.63,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h29.js": {
+   "predictions": [
+    {
+     "line": 11,
+     "category": "security",
+     "issue_type": "Path Traversal and Unsafe File Access",
+     "severity": "critical",
+     "class": "path_traversal",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 12,
+     "category": "security",
+     "issue_type": "Reflected XSS",
+     "severity": "medium",
+     "class": "xss",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 7,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.93,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h30.js": {
+   "predictions": [
+    {
+     "line": 8,
+     "category": "security",
+     "issue_type": "Cross-Site Scripting (XSS) and DOM Performance",
+     "severity": "high",
+     "class": "xss",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 1,
+     "category": "security",
+     "issue_type": "Missing input validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.39,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h31.py": {
+   "predictions": [
+    {
+     "line": 11,
+     "category": "security",
+     "issue_type": "LDAP Injection and Unbounded Search",
+     "severity": "high",
+     "class": "ldap_injection",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 13,
+     "category": "security",
+     "issue_type": "Reflected XSS and Lack of Separation of Concerns",
+     "severity": "medium",
+     "class": "xss",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 9,
+     "category": "security",
+     "issue_type": "Missing Input Length Validation",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.34,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h32.py": {
+   "predictions": [
+    {
+     "line": 14,
+     "category": "security",
+     "issue_type": "Unsafe and Blocking External Request",
+     "severity": "critical",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 9,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.58,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h33.js": {
+   "predictions": [
+    {
+     "line": 12,
+     "category": "performance",
+     "issue_type": "Memory Exhaustion / Unbounded Request Processing",
+     "severity": "critical",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 11,
+     "category": "security",
+     "issue_type": "Server-Side Request Forgery (SSRF)",
+     "severity": "high",
+     "class": "ssrf",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 4,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.65,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h34.py": {
+   "predictions": [
+    {
+     "line": 12,
+     "category": "security",
+     "issue_type": "LDAP Injection",
+     "severity": "critical",
+     "class": "ldap_injection",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 9,
+     "category": "performance",
+     "issue_type": "Connection overhead per request",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 7,
+     "category": "security",
+     "issue_type": "Missing input validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.34,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h35.js": {
+   "predictions": [
+    {
+     "line": 7,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 14,
+     "category": "security",
+     "issue_type": "Open Redirect",
+     "severity": "medium",
+     "class": "open_redirect",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 13,
+     "category": "performance",
+     "issue_type": "Blocking synchronous session save",
+     "severity": "medium",
+     "class": "sync_blocking",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.72,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h36.py": {
+   "predictions": [
+    {
+     "line": 12,
+     "category": "security",
+     "issue_type": "Open Redirect",
+     "severity": "medium",
+     "class": "open_redirect",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 11,
+     "category": "performance",
+     "issue_type": "Potential Blocking I/O",
+     "severity": "medium",
+     "class": "sync_blocking",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 8,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.17,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h37.py": {
+   "predictions": [
+    {
+     "line": 12,
+     "category": "security",
+     "issue_type": "XML External Entity (XXE) Injection",
+     "severity": "critical",
+     "class": "xml_parsing",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 14,
+     "category": "performance",
+     "issue_type": "Unbounded memory consumption",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 15,
+     "category": "security",
+     "issue_type": "Improper Input Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 9,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.99,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h38.js": {
+   "predictions": [
+    {
+     "line": 3,
+     "category": "security",
+     "issue_type": "Hardcoded Credentials",
+     "severity": "critical",
+     "class": "hardcoded_credentials",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 6,
+     "category": "performance",
+     "issue_type": "Connection Management Anti-pattern",
+     "severity": "critical",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 9,
+     "category": "security",
+     "issue_type": "Insecure Randomness",
+     "severity": "high",
+     "class": "insecure_random",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 10,
+     "category": "security",
+     "issue_type": "Missing Error Handling",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 10,
+     "category": "security",
+     "issue_type": "SQL Injection (Potential)",
+     "severity": "low",
+     "class": "sql_injection",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.26,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h39.py": {
+   "predictions": [
+    {
+     "line": 5,
+     "category": "security",
+     "issue_type": "Hardcoded Credentials",
+     "severity": "high",
+     "class": "hardcoded_credentials",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 12,
+     "category": "security",
+     "issue_type": "Disabled SSL/TLS Certificate Verification",
+     "severity": "high",
+     "class": "tls_verification",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 9,
+     "category": "performance",
+     "issue_type": "Connection overhead due to session lifecycle",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 8,
+     "category": "security",
+     "issue_type": "Missing Input Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.22,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h40.py": {
+   "predictions": [
+    {
+     "line": 6,
+     "category": "security",
+     "issue_type": "Weak Password Hashing",
+     "severity": "critical",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 8,
+     "category": "security",
+     "issue_type": "SQL Injection Vulnerability",
+     "severity": "critical",
+     "class": "sql_injection",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 7,
+     "category": "security",
+     "issue_type": "Insecure Randomness",
+     "severity": "medium",
+     "class": "insecure_random",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 6.92,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h41.js": {
+   "predictions": [
+    {
+     "line": 4,
+     "category": "security",
+     "issue_type": "Insecure Cryptographic Implementation",
+     "severity": "high",
+     "class": "weak_crypto",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 4,
+     "category": "security",
+     "issue_type": "Missing Authentication Tag",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 5.34,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h42.py": {
+   "predictions": [
+    {
+     "line": 7,
+     "category": "security",
+     "issue_type": "Command Injection",
+     "severity": "critical",
+     "class": "command_injection",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 6,
+     "category": "security",
+     "issue_type": "Path Traversal",
+     "severity": "high",
+     "class": "path_traversal",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 10.39,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h43.py": {
+   "predictions": [
+    {
+     "line": 50,
+     "category": "security",
+     "issue_type": "SQL Injection",
+     "severity": "critical",
+     "class": "sql_injection",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 64,
+     "category": "performance",
+     "issue_type": "O(n*m) nested loop for overdue report",
+     "severity": "critical",
+     "class": "quadratic",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 81,
+     "category": "performance",
+     "issue_type": "O(n*m log m) inefficient search in loop",
+     "severity": "critical",
+     "class": "quadratic",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 78,
+     "category": "security",
+     "issue_type": "Unbounded input processing",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 78,
+     "category": "security",
+     "issue_type": "Inefficient Data Processing / Potential DoS",
+     "severity": "low",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 10.54,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h44.js": {
+   "predictions": [
+    {
+     "line": 35,
+     "category": "performance",
+     "issue_type": "N+1 Query Pattern",
+     "severity": "critical",
+     "class": "io_in_loop",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 10,
+     "category": "security",
+     "issue_type": "Hardcoded Secret",
+     "severity": "high",
+     "class": "hardcoded_credentials",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 47,
+     "category": "performance",
+     "issue_type": "O(n*m) nested loop",
+     "severity": "medium",
+     "class": "quadratic",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 48,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.39,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h45.py": {
+   "predictions": [
+    {
+     "line": 59,
+     "category": "performance",
+     "issue_type": "N+1 Query Pattern",
+     "severity": "critical",
+     "class": "io_in_loop",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 26,
+     "category": "security",
+     "issue_type": "Weak Cryptographic Hash",
+     "severity": "high",
+     "class": "weak_crypto",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 48,
+     "category": "security",
+     "issue_type": "Potential SQL Injection",
+     "severity": "medium",
+     "class": "sql_injection",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 67,
+     "category": "performance",
+     "issue_type": "Quadratic string concatenation",
+     "severity": "medium",
+     "class": "quadratic",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 35,
+     "category": "security",
+     "issue_type": "Missing Input Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.58,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h46.js": {
+   "predictions": [
+    {
+     "line": 14,
+     "category": "security",
+     "issue_type": "Insecure TLS Configuration",
+     "severity": "critical",
+     "class": "tls_verification",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 30,
+     "category": "performance",
+     "issue_type": "O(n\u00b2) complexity in rankReadings",
+     "severity": "high",
+     "class": "quadratic",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 33,
+     "category": "performance",
+     "issue_type": "Blocking Synchronous File I/O",
+     "severity": "high",
+     "class": "sync_blocking",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 37,
+     "category": "security",
+     "issue_type": "Path Traversal",
+     "severity": "medium",
+     "class": "path_traversal",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 37,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.78,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h47.py": {
+   "predictions": [
+    {
+     "line": 35,
+     "category": "security",
+     "issue_type": "OS Command Injection",
+     "severity": "critical",
+     "class": "command_injection",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 55,
+     "category": "performance",
+     "issue_type": "Blocking I/O in Event Loop",
+     "severity": "high",
+     "class": "sync_blocking",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 53,
+     "category": "security",
+     "issue_type": "Insecure File Access",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 34,
+     "category": "security",
+     "issue_type": "Path Traversal",
+     "severity": "medium",
+     "class": "path_traversal",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.88,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h48.py": {
+   "predictions": [
+    {
+     "line": 56,
+     "category": "security",
+     "issue_type": "Arbitrary Code Execution",
+     "severity": "critical",
+     "class": "code_injection",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 35,
+     "category": "security",
+     "issue_type": "Path Traversal",
+     "severity": "high",
+     "class": "path_traversal",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 65,
+     "category": "security",
+     "issue_type": "Insecure Server Configuration",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 17,
+     "category": "security",
+     "issue_type": "Missing Rate Limiting",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 8.04,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h49.js": {
+   "predictions": [
+    {
+     "line": 29,
+     "category": "performance",
+     "issue_type": "Sequential await in loop (N+1 network requests)",
+     "severity": "critical",
+     "class": "io_in_loop",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 16,
+     "category": "performance",
+     "issue_type": "O(n\u00b2) complexity in uniqueByGuid",
+     "severity": "high",
+     "class": "quadratic",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 52,
+     "category": "security",
+     "issue_type": "Reflected Cross-Site Scripting (XSS)",
+     "severity": "high",
+     "class": "xss",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 43,
+     "category": "security",
+     "issue_type": "Missing Input Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 7.48,
+   "llm_calls": 4,
+   "cache_hits": 0
+  },
+  "holdout/h50.py": {
+   "predictions": [
+    {
+     "line": 9,
+     "category": "security",
+     "issue_type": "Hardcoded Credentials",
+     "severity": "critical",
+     "class": "hardcoded_credentials",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 46,
+     "category": "performance",
+     "issue_type": "Inefficient Algorithmic Complexity",
+     "severity": "critical",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 61,
+     "category": "security",
+     "issue_type": "SQL Injection Risk",
+     "severity": "high",
+     "class": "sql_injection",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 61,
+     "category": "performance",
+     "issue_type": "Memory Exhaustion",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 10.14,
+   "llm_calls": 4,
+   "cache_hits": 0
+  }
+ },
+ "created": "2026-12-28T08:22:56+00:00"
+}

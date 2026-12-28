@@ -65,7 +65,7 @@ _NAME_PATTERNS: list[tuple[str, str]] = [
     ("debug_enabled",         r"debug|cwe-?489\b"),
     ("missing_validation",    r"input validation|missing validation|unvalidated|improper validation|insufficient validation|cwe-?20\b"),
     # performance
-    ("io_in_loop",            r"await|n\+1|\b(query|queries|requests?|calls?|fetch(es|ing)?|network|api|io|i/o|database|db|http)\b.{0,30}\b(in|inside|within|per|for each)\b.{0,15}\b(loop|iteration|item)|\b(sequential|serial)\b.{0,20}\b(requests?|calls?|fetch|await|io|network)\b"),
+    ("io_in_loop",            r"await|n\+1|\b(query|queries|requests?|calls?|fetch(es|ing)?|network|api|io|i/o|database|db|http)\b.{0,30}\b(in|inside|within|per|for each)\b.{0,15}\b((?<!event )loop|iteration|item)|\b(sequential|serial)\b.{0,20}\b(requests?|calls?|fetch|await|io|network)\b"),
     ("quadratic",             r"nested loop|o\(n\^?2\)|o\(n²\)|quadratic|\b(scan|search|filter|lookup|includes|indexof|find|membership)\b.{0,30}\b(in|inside|within|per|for each)\b.{0,15}\b(loop|iteration)|repeated.{0,15}(scan|search|filter|lookup)|linear (search|scan|lookup)|brute.?force"),
     ("string_concat_loop",    r"string concat|concatenat|string building|\+= ?on string"),
     ("repeated_work",         r"(repeated|redundant|multiple|unnecessary|duplicate).{0,15}(sort|comput|calculat|regex|work|evaluation|parsing)|sort.{0,20}(loop|iteration)|regex compil|recomput|loop.?invariant"),

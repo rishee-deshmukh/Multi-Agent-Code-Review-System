@@ -1,6 +1,6 @@
 """How much of each system's false-positive count is findings the closed taxonomy cannot classify?
 
-    python sensitivity.py [--split test]
+    python sensitivity.py [--split holdout]
 
 The headline tables in results/RESULTS.md count every prediction whose issue name maps to no class
 (for example "Missing Rate Limiting") as a false positive, because the dataset only labels specific,
@@ -21,7 +21,7 @@ from taxonomy import OTHER  # noqa: E402
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--split", default="test", choices=["dev", "test"])
+    parser.add_argument("--split", default="holdout", choices=["dev", "test", "holdout"])
     args = parser.parse_args()
     truth = load_labels()
 

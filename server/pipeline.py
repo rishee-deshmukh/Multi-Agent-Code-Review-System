@@ -37,6 +37,7 @@ def analyze(code: str, filename: str | None = None, language: Language | None = 
         "security_issues":          [],
         "performance_issues":       [],
         "maintainability_issues":   [],
+        "confirmed_issues":         [],
         "failed_agents":            [],
         "warnings":                 [],
         "final_issues":             [],

@@ -31,5 +31,5 @@ docker: ## build the image
 docker-run: ## run it on http://localhost:8000 (reads GEMINI_API_KEY from .env)
 	docker run --rm -p 8000:8000 --env-file .env code-review
 
-eval: ## resume the evaluation run (stops cleanly at the daily API quota)
-	cd evaluation && $(PY) run_eval.py --system all --min-interval 5 --resume && $(PY) compute_metrics.py
+eval: ## replay the holdout run from the committed cache (no API calls)
+	cd evaluation && for s in tools_only single_llm multi_agent; do $(PY) run_eval.py --system $$s --split holdout --offline || exit 1; done && $(PY) compute_metrics.py

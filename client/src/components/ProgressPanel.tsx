@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Issue, Language, ReviewRequest, StreamEvent } from '../types.ts'
-import Workbench from './Workbench.tsx'
+import Workbench, { isAdvice } from './Workbench.tsx'
 import { API_BASE, errorMessage } from '../api.ts'
 
 interface Props {
@@ -39,7 +39,7 @@ export default function ProgressPanel({ request, onReset, onDone, replay }: Prop
     const [securityIssues, setSecurityIssues] = useState<Issue[]>([])
     const [perfIssues, setPerfIssues] = useState<Issue[]>([])
     const [maintIssues, setMaintIssues] = useState<Issue[]>([])
-    const [finalIssues, setFinalIssues] = useState<Issue[]>([])
+    const [finalIssues, setFinalIssues] = useState<Issue[] | null>(null)   // null until synthesis
     const [summary, setSummary] = useState('')
     const [fixedCode, setFixedCode] = useState('')
     const [language, setLanguage] = useState<Language>(request.language ?? 'python')
@@ -191,11 +191,11 @@ export default function ProgressPanel({ request, onReset, onDone, replay }: Prop
 
     // issues to show during streaming — pre-synthesis per-agent results
     const streamingIssues = [...securityIssues, ...perfIssues, ...maintIssues]
-    // after synthesis — use final merged list
-    const displayIssues = finalIssues.length > 0 ? finalIssues : streamingIssues
+    // after synthesis — use final merged list, even when the checker left it empty
+    const displayIssues = finalIssues ?? streamingIssues
 
     const step = (id: string) => steps.find(x => x.id === id)!
-    const count = (sev: string) => displayIssues.filter(i => i.severity === sev).length
+    const count = (sev: string) => displayIssues.filter(i => i.severity === sev && !isAdvice(i)).length
 
     function node(id: string) {
         const { label, status, detail } = step(id)
@@ -243,7 +243,7 @@ export default function ProgressPanel({ request, onReset, onDone, replay }: Prop
             {phase === 'done' && (
                 <div className="bg-surface border border-line rounded-xl px-4 py-3 text-[13px] animate-fade-in-up">
                     <div className="flex flex-wrap justify-between gap-2">
-                        <span><span className="text-ok">✓</span> Analysers → 3 agents → Synthesizer</span>
+                        <span><span className="text-ok">✓</span> Analysers → 3 agents → Checker → Synthesizer</span>
                         <span className="flex gap-3 font-medium">
                             <span className="text-critical">{count('critical')} critical</span>
                             <span className="text-high">{count('high')} high</span>

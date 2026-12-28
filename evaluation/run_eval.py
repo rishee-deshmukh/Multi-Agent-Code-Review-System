@@ -83,7 +83,7 @@ def save(path: Path, payload: dict) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--system", default="all", help=f"one of {', '.join(SYSTEMS)}, or 'all'")
-    parser.add_argument("--split", default="all", choices=["dev", "test", "all"])
+    parser.add_argument("--split", default="all", choices=["dev", "test", "holdout", "all"])
     parser.add_argument("--limit", type=int, help="only the first N files (smoke test)")
     parser.add_argument("--file", action="append", help="only this sample, e.g. test/t07.js (repeatable)")
     parser.add_argument("--workers", type=int, default=1, help="parallel files; >1 makes per-file latency/call counts unreliable")

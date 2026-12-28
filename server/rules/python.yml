@@ -257,14 +257,13 @@ rules:
           for $X in $ITER:
             ...
             $S += "..."
+      # a non-literal right side only counts when the variable starts as a string: numbers add up fine
       - pattern: |
+          $S = "..."
+          ...
           for $X in $ITER:
             ...
             $S += $Y
-    pattern-not: |
-      for $X in $ITER:
-        ...
-        $S += 1
 
   - id: py-query-in-loop
     languages: [python]

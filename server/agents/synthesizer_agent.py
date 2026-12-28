@@ -9,17 +9,18 @@ logger = logging.getLogger(__name__)
 
 SEVERITY_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 AGENT_ORDER = ["security", "performance", "maintainability"]
+FIXABLE = {"security", "performance"}  # maintainability findings are advice and never change code
 
 
 def synthesizer_agent(state: AgentState) -> dict:
     code = state["code"]
     filename = state.get("filename") or "submitted_code"
 
-    all_issues = (
-        state.get("security_issues", []) +
-        state.get("performance_issues", []) +
-        state.get("maintainability_issues", [])
-    )
+    all_issues = state.get("confirmed_issues", [])
+    if not all_issues:
+        return {"final_issues": [], "summary": "No issues found.", "fixed_code": code}
+    # decided here, not by the model: code only changes for a checked security or performance finding
+    may_edit = "checker" not in state.get("failed_agents", []) and any(i.agent in FIXABLE for i in all_issues)
 
     user_message = _build_user_message(code, filename, all_issues)
 
@@ -43,7 +44,7 @@ def synthesizer_agent(state: AgentState) -> dict:
         "final_issues": final_issues,
         "summary": result["summary"],
         # an empty string would blank the "fixed code" panel; keep the original instead
-        "fixed_code": result["fixed_code"] or code,
+        "fixed_code": (result["fixed_code"] or code) if may_edit else code,
     }
 
 
@@ -56,6 +57,7 @@ def _build_user_message(code: str, filename: str, all_issues: list) -> str:
             "category": issue.category,
             "issue_type": issue.issue_type,
             "severity": issue.severity,
+            "apply": issue.agent in FIXABLE,
             "file": issue.file,
             "line": issue.line,
             "suggested_fix": issue.suggested_fix,
@@ -122,7 +124,7 @@ def _reconstruct_issues(merged_issues: list, all_issues: list[Issue]) -> list[Is
             result.append(Issue(
                 agent="synthesizer",
                 category=group.get("category", base.category),
-                issue_type=group.get("issue_type", base.issue_type),
+                issue_type=base.issue_type,  # the model's merged titles were vaguer than the specialists'
                 severity=group.get("severity", base.severity),
                 file=base.file,
                 line=base.line,

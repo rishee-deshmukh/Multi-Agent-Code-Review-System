@@ -28,7 +28,7 @@ SRC_DIR = EVAL_DIR / "dataset" / "src"
 SAMPLES_DIR = EVAL_DIR / "samples"
 GROUND_TRUTH_FILE = EVAL_DIR / "ground_truth.json"
 
-SPLITS = {"dev": "d", "test": "t"}
+SPLITS = {"dev": "d", "test": "t", "holdout": "h"}
 LANGUAGES = {".py": "python", ".js": "javascript"}
 MARKER = re.compile(r"[ \t]*(?:#|//)[ \t]*@(?P<kind>label\?|label|note)(?=\s|$)(?P<body>.*)$")
 
