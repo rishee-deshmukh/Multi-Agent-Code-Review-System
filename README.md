@@ -58,7 +58,7 @@ are in [`evaluation/README.md`](evaluation/README.md), [`evaluation/results/RESU
 [`evaluation/results/errors.md`](evaluation/results/errors.md).
 
 **Reproduce it without an API key.** Every Gemini response is cached and committed, and a replay reproduces every
-prediction exactly (checked: 4 systems × 97 files, 0 differences):
+prediction exactly (checked: 4 systems × 109 files, 0 differences):
 
 ```bash
 make install                                   # venv + dependencies; ESLint separately: npm i -g eslint

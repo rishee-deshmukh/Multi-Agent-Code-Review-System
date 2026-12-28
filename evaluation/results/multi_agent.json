@@ -3151,7 +3151,358 @@
    "seconds": 4.85,
    "llm_calls": 4,
    "cache_hits": 2
+  },
+  "dev/d31.py": {
+   "predictions": [
+    {
+     "line": 5,
+     "category": "security",
+     "issue_type": "Floating Point Precision and Type Safety",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 9,
+     "category": "security",
+     "issue_type": "Input Validation and Efficiency",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 8,
+     "category": "security",
+     "issue_type": "Missing Input Sanitization",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.94,
+   "llm_calls": 4,
+   "cache_hits": 4
+  },
+  "dev/d32.py": {
+   "predictions": [
+    {
+     "line": 8,
+     "category": "security",
+     "issue_type": "SQL Injection / Query Plan Optimization",
+     "severity": "medium",
+     "class": "sql_injection",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 4,
+     "category": "security",
+     "issue_type": "Denial of Service via Large Input",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.2,
+   "llm_calls": 4,
+   "cache_hits": 4
+  },
+  "dev/d33.py": {
+   "predictions": [
+    {
+     "line": 5,
+     "category": "security",
+     "issue_type": "KeyError vulnerability",
+     "severity": "high",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 5,
+     "category": "security",
+     "issue_type": "Unsafe and Inefficient Input Processing",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.03,
+   "llm_calls": 4,
+   "cache_hits": 4
+  },
+  "dev/d34.py": {
+   "predictions": [
+    {
+     "line": 11,
+     "category": "performance",
+     "issue_type": "CPU-bound blocking operation",
+     "severity": "high",
+     "class": "sync_blocking",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 15,
+     "category": "security",
+     "issue_type": "Lack of Password Complexity Enforcement",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 15,
+     "category": "security",
+     "issue_type": "Lack of Password Complexity Enforcement",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.2,
+   "llm_calls": 4,
+   "cache_hits": 4
+  },
+  "dev/d35.py": {
+   "predictions": [
+    {
+     "line": 21,
+     "category": "security",
+     "issue_type": "Insecure and Unvalidated File Processing",
+     "severity": "high",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 21,
+     "category": "security",
+     "issue_type": "Missing Error Handling for File Operations",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.1,
+   "llm_calls": 4,
+   "cache_hits": 4
+  },
+  "dev/d36.py": {
+   "predictions": [
+    {
+     "line": 8,
+     "category": "security",
+     "issue_type": "Path Traversal",
+     "severity": "high",
+     "class": "path_traversal",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    },
+    {
+     "line": 11,
+     "category": "security",
+     "issue_type": "Unsafe File Handling and Resource Exhaustion",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 12,
+     "category": "security",
+     "issue_type": "Improper Input Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 18,
+     "category": "performance",
+     "issue_type": "False positive static analysis",
+     "severity": "low",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.18,
+   "llm_calls": 4,
+   "cache_hits": 4
+  },
+  "dev/d37.js": {
+   "predictions": [
+    {
+     "line": 4,
+     "category": "security",
+     "issue_type": "Input Validation and Type Safety",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 3,
+     "category": "security",
+     "issue_type": "Denial of Service (DoS) via Large Input",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.05,
+   "llm_calls": 4,
+   "cache_hits": 4
+  },
+  "dev/d38.js": {
+   "predictions": [
+    {
+     "line": 5,
+     "category": "security",
+     "issue_type": "Potential XSS via textContent",
+     "severity": "medium",
+     "class": "xss",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.0,
+   "llm_calls": 4,
+   "cache_hits": 4
+  },
+  "dev/d39.js": {
+   "predictions": [
+    {
+     "line": 2,
+     "category": "security",
+     "issue_type": "URL Length Limitation and DoS Risk",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.67
+    },
+    {
+     "line": 1,
+     "category": "security",
+     "issue_type": "Missing Input Validation",
+     "severity": "medium",
+     "class": "missing_validation",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.2,
+   "llm_calls": 4,
+   "cache_hits": 4
+  },
+  "dev/d40.js": {
+   "predictions": [
+    {
+     "line": 13,
+     "category": "security",
+     "issue_type": "Context and Memory Management",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.99,
+   "llm_calls": 4,
+   "cache_hits": 4
+  },
+  "dev/d41.js": {
+   "predictions": [
+    {
+     "line": 26,
+     "category": "performance",
+     "issue_type": "Inefficient Cache Eviction Strategy",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 16,
+     "category": "security",
+     "issue_type": "Prototype Pollution / Denial of Service",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.33
+    },
+    {
+     "line": 21,
+     "category": "security",
+     "issue_type": "Unbounded Key Input",
+     "severity": "low",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.95,
+   "llm_calls": 4,
+   "cache_hits": 4
+  },
+  "dev/d42.js": {
+   "predictions": [
+    {
+     "line": 1,
+     "category": "security",
+     "issue_type": "Regular Expression Denial of Service and Fragility",
+     "severity": "medium",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 1.0
+    },
+    {
+     "line": 10,
+     "category": "security",
+     "issue_type": "Missing Input Length Limit",
+     "severity": "low",
+     "class": "other",
+     "agent": "synthesizer",
+     "confidence": 0.4
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.95,
+   "llm_calls": 4,
+   "cache_hits": 4
   }
  },
- "created": "2026-10-29T04:08:59+00:00"
+ "created": "2026-12-28T05:51:23+00:00"
 }

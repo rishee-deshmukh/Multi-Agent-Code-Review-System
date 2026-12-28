@@ -1889,7 +1889,192 @@
    "seconds": 1.8,
    "llm_calls": 1,
    "cache_hits": 0
+  },
+  "dev/d31.py": {
+   "predictions": [
+    {
+     "line": 5,
+     "category": "security",
+     "issue_type": "Floating Point Precision Risk",
+     "severity": "medium",
+     "class": "other",
+     "agent": "single_llm",
+     "confidence": 0.8
+    },
+    {
+     "line": 10,
+     "category": "security",
+     "issue_type": "Floating Point Precision Risk",
+     "severity": "medium",
+     "class": "other",
+     "agent": "single_llm",
+     "confidence": 0.7
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.0,
+   "llm_calls": 1,
+   "cache_hits": 1
+  },
+  "dev/d32.py": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.0,
+   "llm_calls": 1,
+   "cache_hits": 1
+  },
+  "dev/d33.py": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.0,
+   "llm_calls": 1,
+   "cache_hits": 1
+  },
+  "dev/d34.py": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.0,
+   "llm_calls": 1,
+   "cache_hits": 1
+  },
+  "dev/d35.py": {
+   "predictions": [
+    {
+     "line": 20,
+     "category": "security",
+     "issue_type": "Path Traversal / Arbitrary File Read",
+     "severity": "medium",
+     "class": "path_traversal",
+     "agent": "single_llm",
+     "confidence": 0.8
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.0,
+   "llm_calls": 1,
+   "cache_hits": 1
+  },
+  "dev/d36.py": {
+   "predictions": [
+    {
+     "line": 19,
+     "category": "security",
+     "issue_type": "ZeroDivisionError",
+     "severity": "medium",
+     "class": "other",
+     "agent": "single_llm",
+     "confidence": 0.7
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.0,
+   "llm_calls": 1,
+   "cache_hits": 1
+  },
+  "dev/d37.js": {
+   "predictions": [
+    {
+     "line": 4,
+     "category": "performance",
+     "issue_type": "Floating Point Precision",
+     "severity": "medium",
+     "class": "other",
+     "agent": "single_llm",
+     "confidence": 0.7
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.0,
+   "llm_calls": 1,
+   "cache_hits": 1
+  },
+  "dev/d38.js": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.0,
+   "llm_calls": 1,
+   "cache_hits": 1
+  },
+  "dev/d39.js": {
+   "predictions": [
+    {
+     "line": 2,
+     "category": "performance",
+     "issue_type": "URL Length Limitation",
+     "severity": "medium",
+     "class": "other",
+     "agent": "single_llm",
+     "confidence": 0.9
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.0,
+   "llm_calls": 1,
+   "cache_hits": 1
+  },
+  "dev/d40.js": {
+   "predictions": [
+    {
+     "line": 13,
+     "category": "performance",
+     "issue_type": "Incorrect 'this' context binding",
+     "severity": "medium",
+     "class": "other",
+     "agent": "single_llm",
+     "confidence": 0.8
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.0,
+   "llm_calls": 1,
+   "cache_hits": 1
+  },
+  "dev/d41.js": {
+   "predictions": [
+    {
+     "line": 27,
+     "category": "performance",
+     "issue_type": "Potential Memory Exhaustion",
+     "severity": "medium",
+     "class": "other",
+     "agent": "single_llm",
+     "confidence": 0.7
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.0,
+   "llm_calls": 1,
+   "cache_hits": 1
+  },
+  "dev/d42.js": {
+   "predictions": [
+    {
+     "line": 1,
+     "category": "security",
+     "issue_type": "ReDoS (Regular Expression Denial of Service)",
+     "severity": "medium",
+     "class": "other",
+     "agent": "single_llm",
+     "confidence": 0.6
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.0,
+   "llm_calls": 1,
+   "cache_hits": 1
   }
  },
- "created": "2026-10-29T04:03:18+00:00"
+ "created": "2026-12-28T05:50:59+00:00"
 }

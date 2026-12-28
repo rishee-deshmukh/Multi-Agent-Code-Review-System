@@ -1924,7 +1924,123 @@
    "seconds": 0.99,
    "llm_calls": 0,
    "cache_hits": 0
+  },
+  "dev/d31.py": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.02,
+   "llm_calls": 0,
+   "cache_hits": 0
+  },
+  "dev/d32.py": {
+   "predictions": [
+    {
+     "line": 8,
+     "category": "security",
+     "issue_type": "hardcoded_sql_expressions",
+     "severity": "medium",
+     "class": "sql_injection",
+     "agent": "bandit",
+     "confidence": null
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.91,
+   "llm_calls": 0,
+   "cache_hits": 0
+  },
+  "dev/d33.py": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.91,
+   "llm_calls": 0,
+   "cache_hits": 0
+  },
+  "dev/d34.py": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.9,
+   "llm_calls": 0,
+   "cache_hits": 0
+  },
+  "dev/d35.py": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.89,
+   "llm_calls": 0,
+   "cache_hits": 0
+  },
+  "dev/d36.py": {
+   "predictions": [
+    {
+     "line": 18,
+     "category": "performance",
+     "issue_type": "py-string-concat-in-loop",
+     "severity": "low",
+     "class": "string_concat_loop",
+     "agent": "semgrep",
+     "confidence": null
+    }
+   ],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.07,
+   "llm_calls": 0,
+   "cache_hits": 0
+  },
+  "dev/d37.js": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.1,
+   "llm_calls": 0,
+   "cache_hits": 0
+  },
+  "dev/d38.js": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.97,
+   "llm_calls": 0,
+   "cache_hits": 0
+  },
+  "dev/d39.js": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.96,
+   "llm_calls": 0,
+   "cache_hits": 0
+  },
+  "dev/d40.js": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 0.91,
+   "llm_calls": 0,
+   "cache_hits": 0
+  },
+  "dev/d41.js": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.08,
+   "llm_calls": 0,
+   "cache_hits": 0
+  },
+  "dev/d42.js": {
+   "predictions": [],
+   "warnings": [],
+   "error": null,
+   "seconds": 1.28,
+   "llm_calls": 0,
+   "cache_hits": 0
   }
  },
- "created": "2026-10-28T23:52:09+00:00"
+ "created": "2026-12-28T05:50:59+00:00"
 }

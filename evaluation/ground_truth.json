@@ -553,6 +553,126 @@
       "notes": []
     },
     {
+      "file": "dev/d31.py",
+      "split": "dev",
+      "language": "python",
+      "origin": "dataset/src/dev/031_clean_invoice.py",
+      "labels": [],
+      "notes": [
+        "clean, plain style: money arithmetic in Decimal, one pass over the lines"
+      ]
+    },
+    {
+      "file": "dev/d32.py",
+      "split": "dev",
+      "language": "python",
+      "origin": "dataset/src/dev/032_clean_notes.py",
+      "labels": [],
+      "notes": [
+        "hard negative: the f-string only inserts \"?\" placeholders; every value is bound, one query for all ids"
+      ]
+    },
+    {
+      "file": "dev/d33.py",
+      "split": "dev",
+      "language": "python",
+      "origin": "dataset/src/dev/033_clean_events.py",
+      "labels": [],
+      "notes": [
+        "clean, plain style: single pass with Counter over ISO 8601 timestamps"
+      ]
+    },
+    {
+      "file": "dev/d34.py",
+      "split": "dev",
+      "language": "python",
+      "origin": "dataset/src/dev/034_clean_credentials.py",
+      "labels": [],
+      "notes": [
+        "clean, polished: PBKDF2-SHA256 at 600k iterations, random salt, compare_digest"
+      ]
+    },
+    {
+      "file": "dev/d35.py",
+      "split": "dev",
+      "language": "python",
+      "origin": "dataset/src/dev/035_clean_settings.py",
+      "labels": [],
+      "notes": [
+        "clean, polished: developer-supplied path, validated types and range"
+      ]
+    },
+    {
+      "file": "dev/d36.py",
+      "split": "dev",
+      "language": "python",
+      "origin": "dataset/src/dev/036_clean_readings.py",
+      "labels": [],
+      "notes": [
+        "clean, polished: constant memory, empty file handled"
+      ]
+    },
+    {
+      "file": "dev/d37.js",
+      "split": "dev",
+      "language": "javascript",
+      "origin": "dataset/src/dev/037_clean_cart.js",
+      "labels": [],
+      "notes": [
+        "clean, plain style: integer cents, formatter built once"
+      ]
+    },
+    {
+      "file": "dev/d38.js",
+      "split": "dev",
+      "language": "javascript",
+      "origin": "dataset/src/dev/038_clean_comments.js",
+      "labels": [],
+      "notes": [
+        "hard negative: user text reaches the DOM through textContent only, one reflow"
+      ]
+    },
+    {
+      "file": "dev/d39.js",
+      "split": "dev",
+      "language": "javascript",
+      "origin": "dataset/src/dev/039_clean_profiles.js",
+      "labels": [],
+      "notes": [
+        "clean, plain style: one batch request to a fixed relative path, encoded ids, timeout"
+      ]
+    },
+    {
+      "file": "dev/d40.js",
+      "split": "dev",
+      "language": "javascript",
+      "origin": "dataset/src/dev/040_clean_debounce.js",
+      "labels": [],
+      "notes": [
+        "clean, polished: one pending timer, cancellable"
+      ]
+    },
+    {
+      "file": "dev/d41.js",
+      "split": "dev",
+      "language": "javascript",
+      "origin": "dataset/src/dev/041_clean_lru.js",
+      "labels": [],
+      "notes": [
+        "clean, polished: O(1) get and set on Map insertion order, bounded size"
+      ]
+    },
+    {
+      "file": "dev/d42.js",
+      "split": "dev",
+      "language": "javascript",
+      "origin": "dataset/src/dev/042_clean_duration.js",
+      "labels": [],
+      "notes": [
+        "clean, polished: anchored pattern without nested repetition, so no backtracking blow-up"
+      ]
+    },
+    {
       "file": "test/t01.js",
       "split": "test",
       "language": "javascript",

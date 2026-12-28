@@ -24,7 +24,7 @@ and performance** are scored; maintainability has no objective ground truth.
 
 | split | files | provenance | how to use it |
 |---|---|---|---|
-| `dev` | 30 | 20 Python snippets from the public [SecurityEval](https://huggingface.co/datasets/s2e-lab/SecurityEval) benchmark + 10 small JS files that shipped with the project | look at failures, debug, tune |
+| `dev` | 42 | 20 Python snippets from the public [SecurityEval](https://huggingface.co/datasets/s2e-lab/SecurityEval) benchmark + 10 small JS files that shipped with the project + 12 clean files (`031`–`042`) written later, with AI assistance, to measure noise | look at failures, debug, tune |
 | `test` | 67 | written for this project after the static rules were frozen; 53 vulnerable, 14 clean | **quote these numbers.** Do not tune against them |
 
 The test split deliberately includes *clean* files and hard negatives (parameterized
@@ -86,13 +86,14 @@ pytest                                   # scorer, taxonomy, dataset, systems an
 python run_eval.py --system tools_only   # no API key needed
 python run_eval.py --system all --offline   # replay the committed llm_cache/, no key, no network
 python compute_metrics.py                # -> results/RESULTS.md, results/errors.md
+python clean_files.py                    # clean files: findings per agent, fixed code left unchanged
 ```
 
 First live run (needs `GEMINI_API_KEY`): `python run_eval.py --system all --min-interval 5`.
 `python sensitivity.py` prints precision with unclassifiable predictions dropped (a diagnostic, see its docstring).
 
 **Free-tier budget.** The free tier allows 15 requests/minute and 500 requests/day per model
-(check your own limits). One full pass over every system is 873 calls, 644 of them distinct
+(check your own limits). One full pass over every system is 981 calls, 710 of them distinct
 prompts, so on the free tier expect to spend two days: the run stops cleanly at the daily limit (exit code 2) and
 `python run_eval.py --system all --min-interval 5 --resume` carries on after the reset
 (midnight Pacific). Already-cached calls cost nothing, and `--resume` re-runs only files that
