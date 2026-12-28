@@ -1,7 +1,7 @@
 # Multi-Agent Code Review
 
 Automated code review for Python and JavaScript. Static analysers (Semgrep, Bandit, Ruff, ESLint) feed three parallel
-Gemini specialists (security, performance, maintainability); a synthesizer merges, ranks and proposes fixed code.
+Gemini specialists (security, performance, maintainability); a synthesizer merges, ranks, adds findings of its own and proposes fixed code.
 FastAPI backend with a JSON endpoint and an SSE stream, React + TypeScript UI.
 
 The more interesting part is the evaluation, because **the multi-agent design did not beat the simpler alternatives.**
@@ -42,8 +42,14 @@ match a label within ±3 lines. Brackets are 95% bootstrap intervals over files.
 - **The tools alone are not "good enough" either.** They miss most performance problems (recall 0.13 on 15 labels) and
   alarm on 4 of 14 clean files. The LLMs recover performance recall (0.47–0.53) at the cost of noise.
 
-Why the pipeline is noisy is untested. My guess is that each specialist, asked to review its own domain, nearly always
-returns something; prompts that permit an empty result, or a synthesizer that filters, are the obvious experiments. Any such change spends the `test` split: it would need a fresh held-out set.
+**Where the noise comes from.** A replay of the cached run points to two sources. The security and performance
+specialists almost never return an empty list, although their prompts already allow it: on the 14 clean files, 1 of 28
+responses was empty. The synthesizer also adds findings of its own. Removing those additions after the fact cuts false
+positives from 135 to 75 and raises precision from 0.25 to 0.37 with recall unchanged, but all 14 clean files still raise
+an alarm. This is a post-hoc check, not a new result: it drops the predictions with confidence 0.4 (only synthesizer
+additions get that value) from `evaluation/results/multi_agent.json` and rescores. The next experiments are to drop the
+additions and to set a higher reporting bar in the specialist prompts. Both spend the `test` split, so they need a fresh
+held-out set.
 
 **Read before quoting these numbers.** One labeler (no inter-annotator agreement), synthetic single-purpose files, 67 files
 is small, one run per system with a small "flash-lite" model, and the labels and the static rules share an author.
@@ -71,7 +77,7 @@ flowchart LR
     D --> E1[security agent]
     D --> E2[performance agent]
     D --> E3[maintainability agent]
-    E1 --> F[synthesizer: merge, rank, fixed code]
+    E1 --> F[synthesizer: merge, rank, add findings, fixed code]
     E2 --> F
     E3 --> F
     F --> G[ReviewResponse]
