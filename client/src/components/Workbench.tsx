@@ -15,6 +15,9 @@ interface Props {
 const SEVERITIES: SeverityLevel[] = ['critical', 'high', 'medium', 'low']
 const DOT: Record<SeverityLevel, string> = { critical: 'bg-critical', high: 'bg-high', medium: 'bg-medium', low: 'bg-low' }
 
+// Maintainability and synthesizer-only findings are advice: they never change the fixed code.
+export const isAdvice = (issue: Issue) => !issue.agent_agreement.some(a => a === 'security' || a === 'performance')
+
 function Detail({ label, text, mono }: { label: string; text: string | null; mono?: boolean }) {
     if (!text) return null
     return (
@@ -58,8 +61,11 @@ export default function Workbench({ code, fixedCode, language, filename, issues,
     const shown = tab === 'fixed' && fixedCode ? fixedCode : code
     const lines = useMemo(() => highlight(shown, language), [shown, language])
     const sorted = useMemo(
-        () => [...issues].sort((a, b) => SEVERITIES.indexOf(a.severity) - SEVERITIES.indexOf(b.severity) || a.line - b.line),
+        () => [...issues].sort((a, b) => Number(isAdvice(a)) - Number(isAdvice(b))
+            || SEVERITIES.indexOf(a.severity) - SEVERITIES.indexOf(b.severity) || a.line - b.line),
         [issues])
+    const firstAdvice = sorted.findIndex(isAdvice)
+    const findings = firstAdvice === -1 ? sorted.length : firstAdvice
 
     // Synthesis replaces the live list, so an earlier selection may no longer exist.
     const current = selected && issues.includes(selected) ? selected : null
@@ -82,7 +88,8 @@ export default function Workbench({ code, fixedCode, language, filename, issues,
             <section className="lg:col-span-3 min-w-0 bg-surface border border-line rounded-xl overflow-hidden self-start">
                 <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-line">
                     <span className="font-mono text-[12px] truncate">{filename}</span>
-                    {fixedCode && (
+                    {done && fixedCode === code && <span className="text-[12px] text-muted">No code changes</span>}
+                    {fixedCode && fixedCode !== code && (
                         <div className="flex gap-1 text-[12px]">
                             {(['original', 'fixed'] as const).map(t => (
                                 <button key={t} onClick={() => setTab(t)} aria-pressed={tab === t}
@@ -121,15 +128,21 @@ export default function Workbench({ code, fixedCode, language, filename, issues,
             <section className="lg:col-span-2 min-w-0 bg-surface border border-line rounded-xl overflow-hidden self-start">
                 <div className="flex justify-between px-4 py-3 border-b border-line text-[13px] font-medium">
                     <h2>{done ? 'Findings' : 'Findings (live)'}</h2>
-                    <span className="text-muted">{issues.length}</span>
+                    <span className="text-muted">{findings}</span>
                 </div>
                 <ul className="max-h-[65vh] overflow-auto divide-y divide-line text-[13px]">
                     {issues.length === 0 && <li className="px-4 py-3 text-muted">{done ? 'No issues found.' : 'Waiting for the agents…'}</li>}
+                    {done && firstAdvice === 0 && <li className="px-4 py-3 text-muted">No security or performance issues found.</li>}
                     {sorted.map((issue, n) => {
                         const open = issue === current
                         const agents = issue.agent_agreement.length ? issue.agent_agreement : [issue.category]
                         return (
                             <li key={n}>
+                                {n === firstAdvice && (
+                                    <p className="px-4 py-2 text-[11px] font-medium text-muted bg-raised">
+                                        Suggestions ({sorted.length - firstAdvice}) · not applied to the fixed code
+                                    </p>
+                                )}
                                 <div className={`border-l-2 ${open ? 'bg-selected border-accent' : 'border-transparent'}`}>
                                 <button onClick={() => select(issue)} aria-expanded={open} className="w-full text-left px-4 py-3 hover:bg-raised">
                                     <span className="flex items-center gap-2 font-medium">
